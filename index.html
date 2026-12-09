@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-V+sH/z9iD5LYqM8tMgXan46oUegsYRFaEqQLYKA24qY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-pOHQre3+GI2jdkkbQpPBxkADsXTaGt/WT8XXkM90z/I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1652,6 +1652,62 @@ img.picmissing{min-height:40px;outline:1px dashed var(--line)}
 .hb-sm figcaption em{font-style:normal;color:var(--signal-text)}
 .hb-sm .hb-go{font-size:15px}
 .hb-mini .plot{min-height:150px}
+
+/* =====================================================================
+   Touch screens (iPad, phones): made for fingers, not a mouse
+   ===================================================================== */
+:root{--tabbar:0px}
+@media (pointer:coarse){
+  /* 16px or more: iPhone and iPad zoom the whole page into any smaller box you tap */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{font-size:16px !important}
+  #q::placeholder{font-size:13px}
+  /* buttons a finger can hit */
+  .btn{min-height:40px}
+  nav.sub button{min-height:38px;padding:8px 14px}
+  .seg button{min-height:38px;min-width:38px;justify-content:center}
+  #modes button{min-height:38px}
+  .hacts button{min-height:36px;padding:0 4px}
+  button[data-sort]{padding-block:10px}
+  #names button,#lens button,.dotb{min-width:30px;min-height:30px}
+  .hb-tick{width:38px;height:38px}
+  .hb-tick.sm{width:30px;height:30px}
+  .hb-count{height:38px}
+  .hb-count button{width:38px}
+  .hb-x{width:38px;height:38px}
+  .hb-go{padding-block:8px}
+  .chart h4 button{min-height:32px;padding:4px 10px}
+}
+/* phones: the sections move to a bar along the bottom, where your thumb is, and all of them show */
+@media (max-width:640px){
+  :root{--tabbar:calc(58px + env(safe-area-inset-bottom,0px))}
+  header{grid-template-areas:"mark acts" "search search" "sub sub"}
+  nav.top{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;display:flex;gap:0;margin:0;height:var(--tabbar);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--bg);border-top:1px solid var(--line);overflow-x:auto;align-items:stretch;justify-content:flex-start}
+  nav.top button{flex:1 0 52px;min-width:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 1px 5px;font-family:var(--sans);font-size:10.5px;font-weight:400;letter-spacing:0;line-height:1;border-bottom:0;border-top:2px solid transparent;color:var(--fg3);overflow:hidden;text-overflow:ellipsis}
+  nav.top button[aria-pressed="true"]{color:var(--fg);font-weight:500;border-top-color:var(--signal);border-bottom:0}
+  nav.top button[data-sec]::before,nav.top button[data-page]::before,nav.top button[aria-pressed="true"]::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+  nav.top button[aria-pressed="true"]::before{background:var(--signal)}
+  nav.top [data-sec="settings"]{margin-left:0}
+  nav.top [data-sec="space"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='3'/%3E%3Cellipse%20cx='12'%20cy='12'%20rx='10'%20ry='4.5'%20transform='rotate%28-25%2012%2012%29'/%3E%3C/svg%3E")}
+  nav.top [data-sec="library"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%204v15M9.5%204v15M13.5%205l4.5%2014M3%2020h18'/%3E%3C/svg%3E")}
+  nav.top [data-sec="roadmaps"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='5'%20cy='18'%20r='2.2'/%3E%3Ccircle%20cx='19'%20cy='6'%20r='2.2'/%3E%3Cpath%20d='M7.2%2018H14a3.5%203.5%200%200%200%200-7h-4a3.5%203.5%200%200%201%200-7h6.8'/%3E%3C/svg%3E")}
+  nav.top [data-sec="research"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='10.5'%20cy='10.5'%20r='6.5'/%3E%3Cpath%20d='M15.5%2015.5L21%2021'/%3E%3C/svg%3E")}
+  nav.top [data-sec="detective"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='4'%20width='18'%20height='16'%20rx='1'/%3E%3Cpath%20d='M7%209l9%202-6%205z'/%3E%3C/svg%3E")}
+  nav.top [data-sec="personal"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='4'%20y='4'%20width='16'%20height='16'%20rx='1'/%3E%3Cpath%20d='M8%2012.5l3%203%205.5-6.5'/%3E%3C/svg%3E")}
+  nav.top [data-sec="settings"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%207h16M4%2017h16'/%3E%3Ccircle%20cx='9'%20cy='7'%20r='2.5'%20fill='black'/%3E%3Ccircle%20cx='15'%20cy='17'%20r='2.5'%20fill='black'/%3E%3C/svg%3E")}
+  nav.top [data-page]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M6%203h9l4%204v14H6z'/%3E%3Cpath%20d='M14%203v5h5'/%3E%3C/svg%3E")}
+  /* everything that sat on the bottom edge now sits on the bar */
+  .page{padding-bottom:calc(var(--tabbar) + 48px)}
+  #rail{bottom:var(--tabbar)}
+  #dossier{bottom:var(--tabbar);padding-bottom:24px}
+  #app.sheetopen #dossier{height:calc(100% - var(--top) - var(--tabbar) - 10px)}
+  #dossiertoggle{bottom:calc(var(--sheet) + var(--tabbar) - 14px)}
+  #modes{bottom:calc(var(--sheet) + var(--tabbar) + 14px)}
+  #crumbs{bottom:calc(var(--tabbar) + 20px)}
+  #skip{bottom:calc(var(--tabbar) + 18px)}
+  #toast{bottom:calc(var(--tabbar) + 16px)}
+  #app #editbar{bottom:calc(var(--tabbar) + 12px)}
+  #app[data-screen="map"] #editbar{bottom:auto}
+}
 </style>
 <style id="theme-vars">:root{--bg:#080808;--panel:#0e0e0d;--raise:#141413;--fg:#f1f1ed;--fg-soft:#d8d8d3;--fg2:#949494;--fg3:#5c5c5a;--line:#343434;--rule:#1f1f1e;--input:#050505;--signal:#e8ff00;--signal-text:#e8ff00;--on-signal:#141412;--sans:"Hanken Grotesk","IBM Plex Sans Arabic","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:dark}</style>
 </head>
@@ -1765,7 +1821,7 @@ img.picmissing{min-height:40px;outline:1px dashed var(--line)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-09 14:41 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-09 19:55 UTC</p>
     </div>
   </section>
 </div>
@@ -2767,9 +2823,14 @@ function showTip(el, x, y) {
 function hideTip() { tip.hidden = true; $$('.chart [data-tip].on').forEach(el => el.classList.remove('on')); }
 // tooltips on any page's charts
 function wireTips(el) {
-  el.addEventListener('pointermove', e => { const t = e.target.closest('[data-tip]'); if (!t) return hideTip(); $$('[data-tip].on', el).forEach(x => x !== t && x.classList.remove('on')); t.classList.add('on'); showTip(t, e.clientX, e.clientY); });
-  el.addEventListener('pointerleave', hideTip); el.addEventListener('scroll', hideTip, { passive: true });
+  const at = e => { const t = e.target.closest('[data-tip]'); if (!t) return hideTip(); $$('[data-tip].on', el).forEach(x => x !== t && x.classList.remove('on')); t.classList.add('on'); showTip(t, e.clientX, e.clientY); };
+  // a mouse shows the numbers as it moves; a finger (iPad, phone) shows them where it taps
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') at(e); });
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') at(e); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); }); el.addEventListener('scroll', hideTip, { passive: true });
 }
+// a tap anywhere else puts the numbers away
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('[data-tip]')) hideTip(); }, true);
 const T_ = (v, l, c, x) => esc(JSON.stringify({ v, l, c, x }));
 const barPath = (x, y, w, h, r = 4) => { r = Math.min(r, w, h / 2); return w <= 0 ? '' : `M${x},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h - r}A${r},${r} 0 0 1 ${x + w - r},${y + h}H${x}Z`; };
 const colPath = (x, y, w, h, r = 4) => { r = Math.min(r, w / 2, h); return h <= 0 ? '' : `M${x},${y + h}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}H${x + w - r}A${r},${r} 0 0 1 ${x + w},${y + r}V${y + h}Z`; };
@@ -2949,8 +3010,10 @@ pages.stats.addEventListener('click', e => {
   const h = e.target.closest('[data-hl]'); if (h) { hideTip(); showView('map'); const [k, ...v] = h.dataset.hl.split(':'); S.hl = null; return setHl(k, v.join(':')); }
   if (e.target.closest('[data-view]')) showView('map');
 });
-pages.stats.addEventListener('pointermove', e => { const el = e.target.closest('[data-tip]'); if (!el) return hideTip(); $$('.chart [data-tip].on').forEach(x => x !== el && x.classList.remove('on')); el.classList.add('on'); showTip(el, e.clientX, e.clientY); });
-pages.stats.addEventListener('pointerleave', hideTip);
+const statTip = e => { const el = e.target.closest('[data-tip]'); if (!el) return hideTip(); $$('.chart [data-tip].on').forEach(x => x !== el && x.classList.remove('on')); el.classList.add('on'); showTip(el, e.clientX, e.clientY); };
+pages.stats.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') statTip(e); });
+pages.stats.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') statTip(e); });
+pages.stats.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
 pages.stats.addEventListener('scroll', hideTip, { passive: true });
 pages.stats.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const b = el.getBoundingClientRect(); showTip(el, b.left + b.width / 2, b.top); } });
 pages.stats.addEventListener('focusout', hideTip);
