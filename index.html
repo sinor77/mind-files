@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-te1OLTqdnAvMy7YcJkOQtCF28HU3O9nLGbMub3qv2Q0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-vdnGLYI9ZcHE9zVX6RCQVzkNPHYDjrNeD/ix9ocT1dI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1856,7 +1856,7 @@ img.picmissing{min-height:40px;outline:1px dashed var(--line)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-10 15:13 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-10 19:43 UTC</p>
     </div>
   </section>
 </div>
@@ -2163,7 +2163,10 @@ function apply(fit = true) {
 /* ---------- drawing ---------- */
 function screen(n) {
   const p = rot(n.x, n.y, theta); let x = p[0], y = p[1];
-  if (!RM && !intro) { x += Math.sin(clock * 0.6 + n.ph) * 1.2; y += Math.cos(clock * 0.5 + n.ph) * 1.2; }
+  if (!RM && !intro) {
+    if (S.mode === 'universe') [x, y] = uniOrbit(n, x, y);
+    x += Math.sin(clock * 0.6 + n.ph) * 1.2; y += Math.cos(clock * 0.5 + n.ph) * 1.2;
+  }
   return [T.applyX(x), T.applyY(y)];
 }
 function curvePts(r) {
@@ -2295,7 +2298,8 @@ function draw(now) {
     if (n.al < 0.25) return;
     const inF = f && (n === f || f.nb.has(n));
     const forced = inF || n === S.hoverN || (S.hl && hlMatch(n) && S.hl.kind !== 'fam') || (S.file && S.file.set.has(n)) || (S.mode === 'orbit' && orbitDist.get(n) === 1);
-    const byMode = S.labels === 'all' || (S.labels === 'key' && (n.rank < 14 || n.key));
+    const ul = S.mode === 'universe' ? uniLabel(n) : 1; // in the universe: books and their passages named only inside their own bubble
+    const byMode = ul > 0 && (S.labels === 'all' || (S.labels === 'key' && (n.rank < 14 || n.key || ul === 2)));
     if (!forced && !(byMode && (!f || k > 1.6))) return;
     const top = n === f || n === S.hoverN;
     lab.push({ n, inF, forced, top, name: (top ? n.title : mapName(n)).toUpperCase() });
@@ -2375,6 +2379,7 @@ function updateMeta() {
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
   if (spinning()) theta += dt * 0.0085;
+  if (S.mode === 'universe' && S.view === 'map' && !RM && !S.hoverN && !S.focus && !S.file && !intro && !document.hidden) uniSpin += dt;
   if (tween) {
     const el = now - tween.t0; let done = true;
     ALL.forEach(n => { const q = clamp((el - (n.dl || 0)) / tween.dur); if (q < 1) done = false; const e = d3.easeCubicInOut(q); n.x = n.sx0 + (n.tx - n.sx0) * e; n.y = n.sy0 + (n.ty - n.sy0) * e; });
@@ -2635,7 +2640,7 @@ function overview() {
     <h1>${esc(D.site.headline)}</h1>
     <p class="sub">${esc(D.site.subhead)}</p>
     <div class="expand"><button class="xb hot" data-newnote>+ NEW NOTE</button><button class="xb" data-view="files">FOLDERS</button></div>
-    <div class="stat3"><div><b>${vnodes().length}</b><span class="tiny">notes</span></div><div><b>${nodes.filter(n => n.pk === 'book').length}</b><span class="tiny">books</span></div><div><b>${nodes.filter(n => n.pk === 'mark').length}</b><span class="tiny">quotes & notes</span></div></div>
+    <div class="stat3"><div><b>${vnodes().length}</b><span class="tiny">notes</span></div><div><b>${nodes.filter(n => n.type === 'book').length}</b><span class="tiny">books</span></div><div><b>${nodes.filter(n => n.mark).length}</b><span class="tiny">quotes & notes</span></div></div>
     <div class="wordstat"><b>${fmtN(totalWords)}</b><span class="tiny">words in notes</span>
       <div class="blocks" role="img" aria-label="Words by note type">${tw.map(x => `<i style="flex:${x.w};background:${x.t.color}" title="${esc(x.t.label)}: ${fmtN(x.w)} words"></i>`).join('')}</div>
       <ul>${tw.map(x => `<li><span class="s" style="background:${x.t.color}"></span><span>${esc(x.t.label)}</span><span class="v">${fmtN(x.w)}</span></li>`).join('')}</ul></div>
@@ -9394,19 +9399,45 @@ function uniCompute() {
   const at = uniAt();
   nodes.forEach(n => { const id = n.place || at[n.slug]; if (id && UIDX.has(id)) { UOWN.set(n, id); UPL.set(n, id); } });
   const up = { step_of: 'A', in_book: 'A', on_board: 'A', uses: 'B', stage: 'B', read_with: '*' };
-  for (let pass = 0; pass < 4; pass++) {
-    let moved = false;
-    nodes.forEach(n => {
-      if (UPL.has(n)) return;
-      for (const s of n.files || []) { const id = at[s]; if (id && UIDX.has(id)) { const F = FBYS.get(s); UPL.set(n, id); UFROM.set(n, 'its folder ' + (F ? F.title : '')); moved = true; return; } }
-      for (const r of n.rels) {
-        const side = up[r.rel]; if (!side || (side !== '*' && r[side] !== n)) continue;
-        const o = other(r, n), id = UPL.get(o); if (!id) continue;
-        UPL.set(n, id); UFROM.set(n, (UFROM.get(o) && !UOWN.has(o) ? UFROM.get(o) : 'its ' + tlab(o.type).toLowerCase() + ' ' + short(o.title, 40))); moved = true; return;
-      }
-    });
-    if (!moved) break;
-  }
+  const follow = () => {
+    for (let pass = 0; pass < 4; pass++) {
+      let moved = false;
+      nodes.forEach(n => {
+        if (UPL.has(n)) return;
+        for (const s of n.files || []) { const id = at[s]; if (id && UIDX.has(id)) { const F = FBYS.get(s); UPL.set(n, id); UFROM.set(n, 'its folder ' + (F ? F.title : '')); moved = true; return; } }
+        for (const r of n.rels) {
+          const side = up[r.rel]; if (!side || (side !== '*' && r[side] !== n)) continue;
+          const o = other(r, n), id = UPL.get(o); if (!id) continue;
+          UPL.set(n, id); UFROM.set(n, (UFROM.get(o) && !UOWN.has(o) ? UFROM.get(o) : 'its ' + tlab(o.type).toLowerCase() + ' ' + short(o.title, 40))); moved = true; return;
+        }
+      });
+      if (!moved) break;
+    }
+  };
+  // the most common place among some things, if any of them has one
+  const vote = list => { const c = new Map(); list.forEach(o => { const id = o && UPL.get(o); if (id) c.set(id, (c.get(id) || 0) + 1); }); return c.size ? [...c].sort((a, b) => b[1] - a[1])[0][0] : null; };
+  follow();
+  // a roadmap with no place of its own goes where most of its lesson notes are; its steps, and the books they use, follow it
+  let more = false;
+  nodes.forEach(n => {
+    if (UPL.has(n) || n.type !== 'roadmap') return;
+    const steps = n.rels.filter(r => r.rel === 'step_of' && r.B === n).map(r => r.A);
+    const id = vote(steps.flatMap(s => s.rels.filter(r => (r.rel === 'uses' || r.rel === 'stage') && r.A === s && !r.B.private).map(r => r.B)));
+    if (id) { UPL.set(n, id); UFROM.set(n, 'where its lesson notes are'); more = true; }
+  });
+  if (more) follow();
+  // a book still without a place goes where what it's read with is: the notes its quotes are about, its own note,
+  // the steps that use it, the other books in its folders
+  more = false;
+  nodes.forEach(n => {
+    if (UPL.has(n) || n.type !== 'book') return;
+    const near = n.rels.map(r => other(r, n)).filter(o => o.type === 'step' || !o.private);
+    n.rels.filter(r => r.rel === 'in_book' && r.B === n).forEach(r => r.A.rels.forEach(q => { if (q.rel === 'about') near.push(other(q, r.A)); }));
+    (n.files || []).forEach(s => { const F = FBYS.get(s); if (F && F.set) F.set.forEach(o => { if (o !== n) near.push(o); }); });
+    const id = vote(near);
+    if (id) { UPL.set(n, id); UFROM.set(n, 'what it’s read with'); more = true; }
+  });
+  if (more) follow();
 }
 onModel.push(() => { uniCompute(); });
 
@@ -9525,6 +9556,26 @@ function uniCut(t, sub, whole) {
   return c + '…';
 }
 S.uni = null; S.uniHover = null;
+// a point's name in the universe: 2 = it sits in the bubble you opened (or zoomed right into), so it's named;
+// 0 = a book, a passage, a roadmap or its steps, a board or its cards anywhere else, so it stays quiet; 1 = the usual rules
+const UNI_QUIET = new Set(['book', 'quote', 'annotation', 'roadmap', 'step', 'board', 'card']);
+function uniLabel(n) {
+  const b = UG && UG.byNode.get(n);
+  if (b && b.kind !== 'belt' && (S.uni === b.id || (b.r || 0) * T.k >= 150)) return 2;
+  if (!UNI_QUIET.has(n.type)) return 1;
+  return b && b.kind === 'belt' && T.k >= 2.5 ? 1 : 0;
+}
+// gravity: what's in a bubble turns slowly around its middle, like a little solar system. The bubble turns as one,
+// so nothing bumps into anything; a small bubble turns faster than a big one, and neighbours turn opposite ways.
+// It holds still while you point at something or read one, and not at all if your device asks for less motion.
+let uniSpin = 0;
+const uniTurn = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) | 0; return h & 1 ? 1 : -1; };
+function uniOrbit(n, x, y) {
+  const b = UG && UG.byNode.get(n); if (!b || b.kind === 'belt') return [x, y];
+  const cx = b.x || 0, cy = b.y || 0, dx = x - cx, dy = y - cy; if (dx * dx + dy * dy < 1) return [x, y];
+  const a = uniSpin * (b.w ??= uniTurn(b.id) * 0.07 / Math.sqrt(Math.max(1, (b.r || 60) / 30))), c = Math.cos(a), s = Math.sin(a);
+  return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+}
 function drawUniverse() {
   S.uniLbl = null;
   const G = UG; if (!G) return;
@@ -9549,6 +9600,7 @@ function drawUniverse() {
   });
   G.fields.forEach(f => {
     const sx = T.applyX(f.x), sy = T.applyY(f.y), sr = f.r * k, id = f.gen ? f.layer : f.id, on = S.uni === id, hov = S.uniHover === id;
+    const inside = on || f.subs.some(s => s.id === S.uni) || sr > 0.42 * Math.min(W, H); // the field is open: its sub-topics are named
     if (!onScreen(sx, sy, sr + 30)) return;
     ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 6.283); ctx.fillStyle = hexA(f.col, f.n ? 0.055 : 0.02); ctx.fill();
     ctx.setLineDash(f.n ? [] : [3, 3]); ctx.lineWidth = on ? 1.6 : 1; ctx.strokeStyle = on ? C.sel : hexA(f.col, hov ? 0.95 : f.n ? 0.6 : 0.32); ctx.stroke(); ctx.setLineDash([]);
@@ -9557,7 +9609,7 @@ function drawUniverse() {
       ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283);
       if (s.n) { ctx.fillStyle = hexA(f.col, 0.07); ctx.fill(); }
       ctx.setLineDash(s.n ? [] : [2, 3]); ctx.lineWidth = so ? 1.4 : 0.8; ctx.strokeStyle = so ? C.sel : hexA(f.col, S.uniHover === s.id ? 0.9 : s.n ? 0.5 : 0.24); ctx.stroke(); ctx.setLineDash([]);
-      if (r > 8 && sr > 90) lab.push({ t: uniCut(s.name, true, so || S.uniHover === s.id).toUpperCase(), x, y: s.n ? y - r - 4 : y + 3, col: s.n ? f.col : C.fg2, pri: s.n ? 1.5 : 0.5, f: (s.n ? '500 ' : '') + '9.5px ' + MONO, on: so, dim: !s.n });
+      if (r > 8 && sr > 90 && (inside || S.uniHover === s.id)) lab.push({ t: uniCut(s.name, true, so || S.uniHover === s.id).toUpperCase(), x, y: s.n ? y - r - 4 : y + 3, col: s.n ? f.col : C.fg2, pri: s.n ? 1.5 : 0.5, f: (s.n ? '500 ' : '') + '9.5px ' + MONO, on: so, dim: !s.n });
     });
     lab.push({ t: uniCut(f.name, false, on || hov).toUpperCase(), x: sx, y: sy - sr - (sr > 24 ? 18 : 7), col: f.col, pri: 2 + Math.min(40, f.n) / 10 + (on || hov ? 100 : 0), f: '500 11px ' + SANS, on, ar: sr > 24 ? uniCut(f.ar, false, on || hov) : '' });
   });
@@ -9565,9 +9617,9 @@ function drawUniverse() {
   G.layers.forEach((l, i) => {
     let y = i === 0 ? oy - l.r1 * k + 18 : oy - l.r0 * k - 9;
     if (y - 6 < yMin && i) y = oy + l.r0 * k + 9; // its top is out of sight: name it at the bottom of its ring
-    lab.push({ t: `${String(i + 1).padStart(2, '0')} · ${l.name.toUpperCase()}${l.ar ? ' · \u2067' + l.ar + '\u2069' : ''}`, x: ox, y: y + 4, col: l.col, pri: 50, f: '500 10.5px ' + MONO, on: S.uni === l.id, band: true });
+    lab.push({ t: `${l.name.toUpperCase()}${l.ar ? ' · \u2067' + l.ar + '\u2069' : ''}`, x: ox, y: y + 4, col: l.col, pri: 50, f: '500 10.5px ' + MONO, on: S.uni === l.id, band: true });
   });
-  if (G.belt.n) lab.push({ t: `NOT PLACED YET · ${G.belt.n} · SPACE → UNIVERSE → ORGANIZE EVERYTHING`, x: ox, y: oy + (G.belt.r1 + 18) * k, col: C.fg2, pri: 40, f: '10px ' + MONO });
+  if (G.belt.n) lab.push({ t: 'NOT PLACED YET · SPACE → UNIVERSE → ORGANIZE EVERYTHING', x: ox, y: oy + (G.belt.r1 + 18) * k, col: C.fg2, pri: 40, f: '10px ' + MONO });
   // names: the busiest first, never on top of each other (the notes' own names then keep clear of them)
   const placed = S.uniLbl = [];
   ctx.textAlign = 'center'; ctx.lineJoin = 'round';
@@ -9623,8 +9675,8 @@ function uniPanel(id) {
   const e = uniIndexed().get(id); if (!e) return overview();
   const here = uniHere(id), kids = (e.node.kids || []), mix = e.mix ? e.node : null;
   const cnt = x => here.filter(n => uniWithin(UPL.get(n), x.id)).length;
-  const L = e.layer, no = L ? String(L.li + 1).padStart(2, '0') : '';
-  const kind = mix ? 'MIXED TOPIC' : e.depth === 0 ? `LAYER ${no}` : e.depth === 1 ? `FIELD · LAYER ${no} ${L.name.toUpperCase()}` : `SUB-TOPIC · ${e.field.name.toUpperCase()}`;
+  const L = e.layer;
+  const kind = mix ? 'MIXED TOPIC' : e.depth === 0 ? 'LAYER' : e.depth === 1 ? `FIELD · ${L.name.toUpperCase()}` : `SUB-TOPIC · ${e.field.name.toUpperCase()}`;
   const folds = FILES.filter(f => f.private && f.folder && uniWithin(uniAt()[f.slug], id));
   const direct = here.filter(n => uniPlaceable(n)).sort((a, b) => typeIdx(a) - typeIdx(b) || a.title.localeCompare(b.title));
   const evalHint = mix ? '' : e.ev === 'politics'
@@ -9638,7 +9690,7 @@ function uniPanel(id) {
     ${mix ? `<div class="sec"><h4><span>CONTEXT: WHY THESE FIELDS MEET</span></h4><p class="mnote">${esc(mix.context || '')}</p>
       <p>${(mix.fields || []).map(f => uniIndexed().get(f)).filter(Boolean).map(f => `<button class="chip2" data-uni="${esc(f.id)}">${esc(f.name)}</button>`).join(' ')}</p>
       ${mix.note && NBY.get(mix.note) ? `<button class="xb" data-go="${esc(mix.note)}">OPEN THE CONTEXT NOTE</button>` : ''}</div>` : evalHint}
-    ${kids.length ? `<div class="sec"><h4><span>${e.depth === 0 ? 'FIELDS' : 'SUB-TOPICS'}</span><span>${kids.length}</span></h4>${kids.map(x => { const c = cnt(x); return `<button class="rel unirow${c ? '' : ' empty'}" data-uni="${esc(x.id)}"><span class="g">${c ? '●' : '○'}</span><span class="who">${esc(x.name)}</span><span class="amt">${c || ''}</span><span class="what"><bdi dir="rtl">${esc(x.ar || '')}</bdi>${(x.kids || []).length ? ` · ${x.kids.length} sub-topics` : ''}</span></button>`; }).join('')}</div>` : ''}
+    ${kids.length ? `<div class="sec"><h4><span>${e.depth === 0 ? 'FIELDS' : 'SUB-TOPICS'}</span><span>${kids.length}</span></h4>${kids.map(x => { const c = cnt(x); return `<button class="rel unirow${c ? '' : ' empty'}" data-uni="${esc(x.id)}"><span class="g">${c ? '●' : '○'}</span><span class="who">${esc(x.name)}</span><span class="amt"></span><span class="what"><bdi dir="rtl">${esc(x.ar || '')}</bdi>${(x.kids || []).length ? ` · ${x.kids.length} sub-topics` : ''}</span></button>`; }).join('')}</div>` : ''}
     ${folds.length ? `<div class="sec"><h4><span>FOLDERS PLACED HERE</span><span>${folds.length}</span></h4>${folds.map(f => `<button class="rel" data-file="${esc(f.slug)}"><span class="g">▤</span><span class="who">${esc(f.title)}</span><span class="amt">${f.set.size}</span><span class="what">Folder · everything in it follows</span></button>`).join('')}</div>` : ''}
     <div class="sec"><h4><span>PLACED HERE</span><span>${direct.length}</span></h4>${direct.slice(0, 80).map(n => noteRow(n, UPL.get(n) === id ? '' : short((uniIndexed().get(UPL.get(n)) || {}).name || '', 26))).join('') || `<p class="hint">Nothing here yet. ${canWrite() ? 'Press + PLACE THINGS HERE, or open a note and press PLACE.' : ''}</p>`}${direct.length > 80 ? `<p class="hint">and ${direct.length - 80} more. SHOW ONLY THIS puts them all on the map.</p>` : ''}</div>`;
 }
@@ -9764,7 +9816,7 @@ function uniAsk(slug) {
     if (st.q) body = (res.length ? res.map(e => btn(e)).join('') : `<p class="hint">No place called “${esc(st.q)}”.</p>`)
       + `<div class="uninew"><span>Add “${esc(st.q)}” as a new sub-topic of</span><select data-unipar>${tree.map(L => `<optgroup label="${esc(L.name)}">${(L.kids || []).map(F => `<option value="${esc(F.id)}"${res[0] && res[0].field && res[0].field.id === F.id ? ' selected' : ''}>${esc(F.name)}</option>`).join('')}</optgroup>`).join('')}</select><button class="btn" data-uninew>ADD AND PLACE</button></div>`;
     else if (open) body = `<button class="tlink" data-uopen="">← ALL FIELDS</button>${btn(open, ' data-self="1"')}${(open.node.kids || []).map(k => btn(uniIndexed().get(k.id))).join('')}`;
-    else body = tree.map((L, i) => `<div class="unilayer"><span class="tiny" style="color:${uniLayerCol(L, i)}">${String(i + 1).padStart(2, '0')} · ${esc(L.name.toUpperCase())}</span><div>${(L.kids || []).map(F => `<button class="chip2" data-uopen="${esc(F.id)}">${esc(F.name)}</button>`).join('')}</div></div>`).join('')
+    else body = tree.map((L, i) => `<div class="unilayer"><span class="tiny" style="color:${uniLayerCol(L, i)}">${esc(L.name.toUpperCase())}</span><div>${(L.kids || []).map(F => `<button class="chip2" data-uopen="${esc(F.id)}">${esc(F.name)}</button>`).join('')}</div></div>`).join('')
       + (uniMixes().length ? `<div class="unilayer"><span class="tiny">MIXED TOPICS</span><div>${uniMixes().map(m => `<button class="chip2" data-uset="mix/${esc(m.id)}">${esc(m.name)}</button>`).join('')}</div></div>` : '');
     d.innerHTML = `<h3 id="unidlg-h">Where does “${esc(short(n.title, 60))}” belong?</h3>
       ${cur ? `<p class="hint">Now: <b>${esc(uniName(cur))}</b></p>` : ''}
@@ -10024,10 +10076,10 @@ function uniOrgHTML() {
 function uniTreeHTML() {
   const tree = uniTree(), cnt = id => nodes.filter(n => uniWithin(UPL.get(n), id)).length;
   return `<section class="unitree"><p class="purpose">Religion is the centre, then History, Politics and the Sciences. Every field is a bubble on the map and every sub-topic a smaller bubble inside it. Add, rename or remove them; your version is kept encrypted with your data.${P.universe && P.universe.tree ? ' <button class="tlink" data-ureset>BACK TO THE BUILT-IN TOPICS</button>' : ''}</p>
-    ${tree.map((L, li) => `<div class="ulayer" style="--uc:${uniLayerCol(L, li)}"><h3><span>${String(li + 1).padStart(2, '0')} · ${esc(L.name)} <bdi dir="rtl">${esc(L.ar || '')}</bdi>${canWrite() ? ` <button class="tlink" data-uedit="${esc(L.id)}">EDIT</button>` : ''}</span><span class="tiny">${plural((L.kids || []).length, 'field')} · ${plural(cnt(L.id), 'thing')}</span></h3>
-      <div class="ufields">${(L.kids || []).map(F => `<div class="ufield"${F.col ? ` style="--uc:${F.col}"` : ''}><div class="ufh"><button class="tlink ufname" data-uni-map="${esc(F.id)}">${esc(F.name)}</button><bdi dir="rtl">${esc(F.ar || '')}</bdi><span class="n">${cnt(F.id) || ''}</span></div>
+    ${tree.map((L, li) => `<div class="ulayer" style="--uc:${uniLayerCol(L, li)}"><h3><span>${esc(L.name)} <bdi dir="rtl">${esc(L.ar || '')}</bdi>${canWrite() ? ` <button class="tlink" data-uedit="${esc(L.id)}">EDIT</button>` : ''}</span><span class="tiny">${plural((L.kids || []).length, 'field')} · ${plural(cnt(L.id), 'thing')}</span></h3>
+      <div class="ufields">${(L.kids || []).map(F => `<div class="ufield"${F.col ? ` style="--uc:${F.col}"` : ''}><div class="ufh"><button class="tlink ufname" data-uni-map="${esc(F.id)}">${esc(F.name)}</button><bdi dir="rtl">${esc(F.ar || '')}</bdi></div>
         ${F.ev === 'politics' ? '<p class="tiny ufev">SIX HEADINGS</p>' : ''}
-        <div class="usubs">${(F.kids || []).map(s => { const c = cnt(s.id); return `<span class="chip2${c ? ' on' : ''}" title="${esc(s.ar || '')}">${canWrite() ? `<button class="uchipn" data-uedit="${esc(s.id)}" aria-label="Edit ${esc(s.name)}">${esc(s.name)}${c ? ` · ${c}` : ''}</button>` : `${esc(s.name)}${c ? ` · ${c}` : ''}`}<button data-udel="${esc(s.id)}" aria-label="Remove ${esc(s.name)}"${c ? ' disabled title="Move what is placed here first"' : ''}>✕</button></span>`; }).join('')}</div>
+        <div class="usubs">${(F.kids || []).map(s => { const c = cnt(s.id); return `<span class="chip2${c ? ' on' : ''}" title="${esc(s.ar || '')}">${canWrite() ? `<button class="uchipn" data-uedit="${esc(s.id)}" aria-label="Edit ${esc(s.name)}">${esc(s.name)}</button>` : `${esc(s.name)}`}<button data-udel="${esc(s.id)}" aria-label="Remove ${esc(s.name)}"${c ? ' disabled title="Move what is placed here first"' : ''}>✕</button></span>`; }).join('')}</div>
         <div class="uadd"><input data-uaddsub="${esc(F.id)}" placeholder="+ sub-topic" aria-label="New sub-topic in ${esc(F.name)}"><button class="tlink" data-uedit="${esc(F.id)}">EDIT</button>${cnt(F.id) ? '' : `<button class="tlink" data-udel="${esc(F.id)}">REMOVE</button>`}</div></div>`).join('')}
         <div class="ufield unew"><input data-uaddfield="${esc(L.id)}" placeholder="+ a new field in ${esc(L.name)}" aria-label="New field in ${esc(L.name)}"><p class="hint">A pure field: its own bubble. For a topic that mixes fields, use Mixed topics.</p></div></div></div>`).join('')}</section>`;
 }
@@ -10105,8 +10157,8 @@ function uniRailPlaces() {
   uniIndexed(); if (!UPL.size) uniCompute();
   const used = new Map(); UPL.forEach(id => { let e = UIDX.get(id); while (e) { used.set(e.id, (used.get(e.id) || 0) + 1); e = e.parent; } });
   const out = [];
-  uniTree().forEach(L => { if (!used.get(L.id)) return; out.push([L.id, `${L.name} · ${used.get(L.id)}`]); (L.kids || []).forEach(F => { if (used.get(F.id)) out.push([F.id, `   ${F.name} · ${used.get(F.id)}`]); }); });
-  uniMixes().forEach(m => { const id = 'mix/' + m.id; if (used.get(id)) out.push([id, `Mix: ${m.name} · ${used.get(id)}`]); });
+  uniTree().forEach(L => { if (!used.get(L.id)) return; out.push([L.id, L.name]); (L.kids || []).forEach(F => { if (used.get(F.id)) out.push([F.id, `   ${F.name}`]); }); });
+  uniMixes().forEach(m => { const id = 'mix/' + m.id; if (used.get(id)) out.push([id, `Mix: ${m.name}`]); });
   return out;
 }
 
