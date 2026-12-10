@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-vdnGLYI9ZcHE9zVX6RCQVzkNPHYDjrNeD/ix9ocT1dI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-HStk2ecOWFJbQfYFUiCuhli92McPjhTovihyNOwyxEc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1742,6 +1742,51 @@ img.picmissing{min-height:40px;outline:1px dashed var(--line)}
 .wbfilters .chk{margin:0;align-items:center;font-size:13px;color:var(--fg2)}
 .wbcard[dir="rtl"][data-new]{border-left:0;border-right:2px solid var(--signal);padding-left:0;padding-right:12px}
 @media (max-width:640px){.wbfilters .seg{width:100%}.wbfilters .seg button{flex:1 1 auto;justify-content:center}}
+/* Wikipedia → ADD AS NOTE, the Archive → DOWNLOAD SOURCE */
+.wbfiles{flex-direction:column;align-items:stretch}
+.wbfile{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.wbfile > b{min-width:110px;color:var(--fg2)}
+.wbfile a.btn{text-decoration:none}
+.wbdlg{max-width:640px}
+.wbdlg .field{margin:0 0 12px}
+.wbdlg input:not([type=checkbox]):not([type=radio]),.wbdlg select{width:100%}
+.wbnote-top{display:flex;gap:16px;align-items:flex-start;margin:4px 0 12px}
+.wbnote-f{flex:1;min-width:0}
+.wbpic{margin:0;flex:0 0 150px;max-width:40%}
+.wbpic img{display:block;width:100%;max-height:190px;object-fit:cover;border:1px solid var(--line);background:var(--bg)}
+.wbpic figcaption{margin-top:6px}
+.wbpic .chk,.wblinks .chk{margin:0;font-size:13px}
+.wbdesc{color:var(--fg2);margin:-4px 0 0;letter-spacing:.04em}
+.wbnopic{flex:0 0 130px;margin:0}
+.wblinks{max-height:190px;overflow:auto;border:1px solid var(--rule);padding:8px 10px;margin-top:6px;display:grid;gap:6px}
+.wblink em{font-style:normal;color:var(--fg3);margin-left:6px}
+.wbsub{color:var(--fg3);margin:4px 0 0}
+@media (max-width:640px){.wbnote-top{flex-direction:column}.wbpic{flex-basis:auto;max-width:100%;width:100%}.wbpic img{max-height:220px}}
+.wbsug{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}
+.wbsug .tiny{color:var(--fg3);margin-right:2px}
+.wbsug .chip2.on{border-color:var(--signal);color:var(--signal-text)}
+.wblinks .chk{align-items:center}
+.wblinks input[type=radio]{width:auto;flex:0 0 auto;margin:0;accent-color:var(--signal)}
+.wblinks .chk span{flex:1;min-width:0;overflow-wrap:anywhere}
+
+/* ---------- putting the map's panel away ---------- */
+#doshide{position:absolute;z-index:7;right:var(--dosw);top:calc(var(--top) + 12px);min-width:26px;height:56px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-right:0;color:var(--fg2);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;cursor:pointer;transition:right .3s cubic-bezier(.2,.8,.2,1),opacity 1.4s}
+#doshide .dh-i{font-size:15px;line-height:1}
+#doshide:hover,#doshide:focus-visible{color:var(--signal-text);border-color:var(--signal)}
+#app:not([data-screen="map"]) #doshide,#app.intro #doshide{display:none}
+html.doshide{--dosw:0px}
+html.doshide #dossier{visibility:hidden;opacity:0;pointer-events:none}
+html.doshide #doshide{padding:0 12px;color:var(--fg)}
+@media (max-width:900px){
+  #doshide{right:max(10px,env(safe-area-inset-right,0px));top:auto;bottom:calc(var(--sheet) + var(--tabbar) - 21px);height:20px;min-width:0;padding:0 8px;gap:6px;border:0;background:transparent;font-size:10px;z-index:9;transition:bottom .35s cubic-bezier(.2,.8,.2,1),opacity 1.4s}
+  #doshide .dh-i{font-size:12px}
+  #app.sheetopen #doshide{bottom:auto;top:calc(var(--top) + 11px)}
+  html.doshide{--sheet:0px}
+  html.doshide #dossiertoggle{display:none}
+  html.doshide #doshide{left:0;right:0;top:auto;bottom:var(--tabbar);height:44px;justify-content:flex-start;padding:0 max(16px,env(safe-area-inset-left,0px));border:0;border-top:1px solid var(--line);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  html.doshide #doshide .dh-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.doshide #modes{bottom:calc(var(--tabbar) + 58px)}
+}
 </style>
 <style id="theme-vars">:root{--bg:#080808;--panel:#0e0e0d;--raise:#141413;--fg:#f1f1ed;--fg-soft:#d8d8d3;--fg2:#949494;--fg3:#5c5c5a;--line:#343434;--rule:#1f1f1e;--input:#050505;--signal:#e8ff00;--signal-text:#e8ff00;--on-signal:#141412;--sans:"Hanken Grotesk","IBM Plex Sans Arabic","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:dark}</style>
 </head>
@@ -1783,6 +1828,7 @@ img.picmissing{min-height:40px;outline:1px dashed var(--line)}
   <div id="paperwrap" hidden><button id="paper" aria-label="Open the file"></button></div>
   <aside id="dossier" aria-live="polite"></aside>
   <button id="dossiertoggle" aria-expanded="false" aria-controls="dossier"><span></span></button>
+  <button id="doshide" aria-expanded="true" aria-controls="dossier" aria-label="Hide the panel" title="Hide the panel"><span class="dh-i" aria-hidden="true">›</span><span class="dh-l"></span></button>
 
   <div id="ctrls" aria-label="Map controls">
     <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
@@ -1856,7 +1902,7 @@ img.picmissing{min-height:40px;outline:1px dashed var(--line)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-10 19:43 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-10 20:11 UTC</p>
     </div>
   </section>
 </div>
@@ -2040,7 +2086,7 @@ function resize() {
   PAN.railw = cssPx('--railw'); PAN.dosw = cssPx('--dosw'); PAN.top = cssPx('--top');
 }
 function area() {
-  if (PHONE()) return { x0: 16, y0: PAN.top + 70, x1: W - 16, y1: H * 0.62 - 60 };
+  if (PHONE()) return { x0: 16, y0: PAN.top + 70, x1: W - 16, y1: dosHidden() ? H - 150 : H * 0.62 - 60 };
   return { x0: PAN.railw + 56, y0: PAN.top + 60, x1: W - PAN.dosw - 96, y1: H - 86 };
 }
 const rot = (x, y, t) => t ? [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)] : [x, y];
@@ -2427,7 +2473,7 @@ cv.addEventListener('click', e => {
 function setHash(h) { try { history.replaceState(null, '', h || location.pathname + location.search); } catch { /* sandboxed */ } }
 function select(n, { push = true } = {}) {
   if (!n) return clearFocus();
-  if (S.view !== 'map') showView('map', { keepHash: true });
+  if (S.view !== 'map') { showView('map', { keepHash: true }); n = NBY.get(n.slug) || n; } // coming back to the map can rebuild it: take the fresh point
   if (push && S.focus !== n) S.hist.push(S.focus ? S.focus.slug : null);
   if (n.seed && (S.mode !== 'network' || !S.showSeeds)) { S.showSeeds = true; if (S.mode !== 'network') { bakeRotation(); S.mode = 'network'; apply(false); renderModes(); } renderRail(); }
   if (!visible(n)) { S.hidden.delete(n.type); renderRail(); }
@@ -2703,7 +2749,28 @@ function renderDossier() {
   if (S.focus && S.focus.private) showPics(dossier);
   const label = S.focus ? S.focus.title : S.file ? S.file.title : S.mode === 'universe' && S.uni ? uniName(S.uni) : 'Overview';
   $('#dossiertoggle').setAttribute('aria-label', (app.classList.contains('sheetopen') ? 'Collapse ' : 'Expand ') + label);
+  renderDosHide(label);
 }
+/* the panel (Overview, a note, a bubble) can be put away to give the map the whole screen, and brought back:
+   on a phone it shrinks to a slim bar above the tab bar that names what's selected; on a wider screen it slides
+   off to the right, leaving a tab at the edge. This device remembers your choice. */
+const dosHidden = () => document.documentElement.classList.contains('doshide');
+function renderDosHide(label) {
+  const b = $('#doshide'), h = dosHidden(), phone = PHONE();
+  if (label == null) label = S.focus ? S.focus.title : S.file ? S.file.title : S.mode === 'universe' && S.uni ? uniName(S.uni) : 'Overview';
+  $('.dh-i', b).textContent = h ? (phone ? '▴' : '‹') : (phone ? '▾' : '›');
+  $('.dh-l', b).textContent = h ? (phone ? short(label, 60) : 'PANEL') : (phone ? 'HIDE' : '');
+  const t = h ? `Show the panel${label ? ': ' + label : ''}` : 'Hide the panel';
+  b.setAttribute('aria-label', t); b.title = t; b.setAttribute('aria-expanded', String(!h));
+}
+function setDosHide(on, save = true) {
+  document.documentElement.classList.toggle('doshide', !!on);
+  if (on) app.classList.remove('sheetopen');
+  if (save) store.set('doshide', on ? '1' : '');
+  resize(); renderDosHide();
+}
+$('#doshide').addEventListener('click', () => setDosHide(!dosHidden()));
+setDosHide(store.get('doshide') === '1', false);
 dossier.addEventListener('click', e => {
   const el = e.target.closest('a.wl,[data-go],[data-close],[data-closefile],[data-hl],[data-file],[data-report],[data-view],.tag,.wl.missing');
   if (!el) return;
@@ -3141,7 +3208,7 @@ function route() {
 }
 addEventListener('hashchange', route);
 let rsT = 0;
-addEventListener('resize', () => { resize(); clearTimeout(rsT); rsT = setTimeout(() => { if (S.view === 'stats') renderStats(); renderPhoto(); renderPaper(); }, 150); });
+addEventListener('resize', () => { resize(); clearTimeout(rsT); rsT = setTimeout(() => { if (S.view === 'stats') renderStats(); renderPhoto(); renderPaper(); renderDosHide(); if (S.view === 'map') renderZoomLbl(); }, 150); });
 document.fonts?.ready?.then(() => { if (S.view === 'stats') renderStats(); });
 
 /* ===== model.js ===== */
@@ -3820,7 +3887,7 @@ function renderSettings() {
           <li><b>Your notes, library, quotes and notes on books, roadmaps, flashcard progress, detective boards and habits</b> are encrypted with your passphrase and saved in ${esc(Backend.where())}. Book files and pictures are encrypted too, ${Backend.mode === 'server' ? 'in <code>private/books/</code>' : Backend.mode === 'folder' ? 'in <code>private\\books</code> in your folder' : Backend.mode === 'cloud' ? 'on this device once you open them' : 'in this browser'}${Sync.cfg ? ', and in your private GitHub repository' : ''}.</li>
           <li><b>Encryption</b> is AES-256-GCM. The key comes from your passphrase through PBKDF2-SHA-256 with ${fmtN(KDF.iter)} rounds. The passphrase itself is never saved.</li>
           ${Sync.cfg ? '<li><b>One connection: GitHub.</b> Sync is on, so your library goes to api.github.com and nowhere else, and only ever what is already encrypted. GitHub stores ciphertext it can’t read. Fonts and code are bundled. Links to sources only open when you click them.</li>' : `<li><b>No internet.</b> The page connects nowhere${Backend.mode === 'server' ? ' except the app on this laptop' : ''}. The only places it is ever allowed to reach are GitHub, if you turn on sync below, and Wikipedia and the Internet Archive, if you turn on web search. Fonts and code are bundled. Links to sources only open when you click them.</li>`}
-          ${P.settings.web ? '<li><b>Web search is on.</b> Library → Wikipedia &amp; Archive reaches en.wikipedia.org, ar.wikipedia.org and archive.org, only when you press SEARCH or add something, and sends only the words you typed. Nothing of yours goes with them.</li>' : ''}
+          ${P.settings.web ? '<li><b>Web search is on.</b> Library → Wikipedia &amp; Archive reaches en.wikipedia.org, ar.wikipedia.org, upload.wikimedia.org (pictures) and archive.org, only when you press SEARCH or add something, and sends only the words you typed. Nothing of yours goes with them.</li>' : ''}
           <li><b>Only you.</b> Nothing in your library is sent to anyone. There is no account and no assistant built in${Sync.cfg ? '; sync sends only ciphertext, to your own private repository' : ''}.</li>
         </ul></section>
       <section class="chart w6" id="sy-box">${syncBoxHTML()}</section>
@@ -9665,7 +9732,7 @@ function uniOpen(id, { zoom: z = true } = {}) {
   const b = [...UG.subs, ...UG.fields.filter(f => !f.gen), ...UG.mixes].find(x => x.id === S.uni);
   if (b) fitTo([[b.x - b.r, b.y - b.r], [b.x + b.r, b.y + b.r]], 900, 4);
   else { const l = UG.layers.find(x => x.id === S.uni); if (l && !l.r0) fitTo([[-l.r1, -l.r1], [l.r1, l.r1]], 900, 3); }
-  if (PHONE()) app.classList.add('sheetopen');
+  if (PHONE() && !dosHidden()) app.classList.add('sheetopen'); // put away: the bar names the bubble instead
 }
 
 /* ---------- the panel for a layer, a field, a sub-topic or a mixed topic ---------- */
@@ -10846,10 +10913,11 @@ async function webIaMeta(id) {
   ].filter(Boolean);
   return { id, title: webOne(m.title) || id, by: webOne(m.creator), year: webOne(m.date || m.year).slice(0, 10), restricted, files: out };
 }
-const WEB_IA_DIRECT = 'The Archive didn’t let the app download it directly. Open it on archive.org, download the file there, then drop it into Library → Add a source.';
+const webIaFileUrl = (id, name) => `https://archive.org/download/${webE(id)}/${String(name).split('/').map(webE).join('/')}`;
+const WEB_IA_DIRECT = 'The Archive didn’t let the app download it directly. Press SAVE TO THIS DEVICE (or open it on archive.org), then drop the file into Library → Add a source.';
 async function webAddIa(id, name, st) {
   const meta = S.web.meta[id], f = meta && meta.files.find(x => x.name === name); if (!f) throw new Error('That file is gone. Search again.');
-  let r; try { r = await fetch(`https://archive.org/download/${webE(id)}/${name.split('/').map(webE).join('/')}`, { credentials: 'omit', referrerPolicy: 'no-referrer', mode: 'cors' }); } catch { throw new Error(WEB_IA_DIRECT); }
+  let r; try { r = await fetch(webIaFileUrl(id, name), { credentials: 'omit', referrerPolicy: 'no-referrer', mode: 'cors' }); } catch { throw new Error(WEB_IA_DIRECT); }
   if (!r.ok) throw new Error(r.status === 403 || r.status === 401 ? 'The Archive keeps this file for borrowing only.' : `The Archive answered with an error (${r.status}).`);
   const total = +r.headers.get('content-length') || f.size || 0, max = MAX_BOOK_MB * 1048576;
   if (total > max) throw new Error(`Larger than ${MAX_BOOK_MB} MB.`);
@@ -10887,18 +10955,21 @@ function webCard(k, x) {
   const wp = k !== 'ia', have = wp ? webHave('wp', x.id, k) : webHave('ia', x.id), key = k + '|' + x.id, busy = S.web.busy[key] || {}, ro = !canWrite();
   const meta = wp ? [k === 'ar' ? 'ويكيبيديا' : 'WIKIPEDIA', x.words ? fmtN(x.words) + (k === 'ar' ? ' كلمة' : ' WORDS') : ''] : ['INTERNET ARCHIVE', x.year, x.by && (webArabic(x.by) ? x.by : 'BY ' + x.by.toUpperCase()), x.lang && x.lang.toUpperCase()];
   const open = !wp && S.web.open === x.id, m = open ? S.web.meta[x.id] : null;
+  const lib = have ? `<span class="tiny wbok">IN YOUR LIBRARY</span><button class="btn" data-wbopen="${esc(have.id)}">OPEN</button>${ro ? '' : `<button class="btn" data-wbplace="${esc(have.id)}">PLACE IN THE UNIVERSE</button>`}` : '';
   let acts;
-  if (have) acts = `<span class="tiny wbok">IN YOUR LIBRARY</span><button class="btn" data-wbopen="${esc(have.id)}">OPEN</button>${ro ? '' : `<button class="btn" data-wbplace="${esc(have.id)}">PLACE IN THE UNIVERSE</button>`}`;
-  else if (ro) acts = '';
-  else if (wp) acts = `<button class="btn go" data-wbadd="${esc(key)}"${busy.on ? ' disabled' : ''}>ADD TO LIBRARY</button>`;
-  else acts = `<button class="btn go" data-wbfiles="${esc(x.id)}" aria-expanded="${open}"${busy.on ? ' disabled' : ''}>${open ? 'CHOOSE BELOW' : 'ADD TO LIBRARY…'}</button>`;
+  if (wp) {
+    const nn = webNoted(k, x);
+    acts = (nn ? `<span class="tiny wbok">NOTE ADDED</span><button class="btn" data-wbgo="${esc(nn.slug)}">OPEN THE NOTE</button>` : ro ? '' : `<button class="btn go" data-wbnote="${esc(key)}"${busy.on ? ' disabled' : ''}>ADD AS NOTE</button>`)
+      + (have ? lib : ro ? '' : `<button class="btn" data-wbadd="${esc(key)}"${busy.on ? ' disabled' : ''}>ADD TO LIBRARY</button>`);
+  } else acts = have ? lib : ro ? '' : `<button class="btn go" data-wbfiles="${esc(x.id)}" aria-expanded="${open}"${busy.on ? ' disabled' : ''}>${open ? 'CHOOSE BELOW' : 'DOWNLOAD SOURCE…'}</button>`;
   let files = '';
   if (open && !have) {
     if (!m || m.loading) files = '<p class="hint">Asking the Archive which files it has…</p>';
     else if (m.err) files = `<p class="wberr">${esc(m.err)}</p>`;
     else files = `${m.restricted ? '<p class="hint">Borrow only: the Archive lends this book and doesn’t let it be downloaded. You can still add it to track your reading, and open it on archive.org to borrow it.</p>' : !m.files.length ? '<p class="hint">No EPUB, PDF or text file to download here.</p>' : ''}
-      <div class="wbfiles">${m.files.map(f => `<button class="btn go" data-wbget="${esc(x.id)}" data-name="${esc(f.name)}"${busy.on ? ' disabled' : ''}>ADD THE ${f.label}${f.size ? ' · ' + webMB(f.size) : ''}</button>`).join('')}
-        <button class="btn" data-wbrec="${esc(x.id)}"${busy.on ? ' disabled' : ''}>ADD WITHOUT THE FILE, TO TRACK READING</button></div>
+      <div class="wbfiles">${m.files.map(f => `<div class="wbfile"><b class="tiny">${f.label}${f.size ? ' · ' + webMB(f.size) : ''}</b><button class="btn go" data-wbget="${esc(x.id)}" data-name="${esc(f.name)}"${busy.on ? ' disabled' : ''}>ADD TO LIBRARY</button><a class="btn" href="${esc(webIaFileUrl(x.id, f.name))}" target="_blank" rel="noopener noreferrer" download>↓ SAVE TO THIS DEVICE</a></div>`).join('')}
+        <div class="wbfile"><button class="btn" data-wbrec="${esc(x.id)}"${busy.on ? ' disabled' : ''}>ADD WITHOUT THE FILE, TO TRACK READING</button></div></div>
+      ${m.files.length ? '<p class="hint"><b>Add to Library</b> keeps it encrypted in the app. <b>Save to this device</b> downloads the plain file from archive.org, outside your encrypted library.</p>' : ''}
       ${m.files.some(f => f.size > WEB_SYNC_MB * 1048576) ? `<p class="hint">Files over ${WEB_SYNC_MB} MB stay on this device: GitHub sync doesn’t carry them. EPUB is the lightest, and reads best on a phone.</p>` : m.files.length ? '<p class="hint">EPUB is the lightest, and reads best on a phone.</p>' : ''}`;
   }
   return `<article class="wbcard"${k === 'ar' ? ' dir="rtl"' : ''}${busy.ok ? ' data-new="1"' : ''}>
@@ -10979,8 +11050,109 @@ pages.web.addEventListener('click', async e => {
   const gt = e.target.closest('[data-wbget]'); if (gt) { const id = gt.dataset.wbget; return webAdd('ia|' + id, st => webAddIa(id, gt.dataset.name, st)); }
   const rc = e.target.closest('[data-wbrec]'); if (rc) { const id = rc.dataset.wbrec; return webAdd('ia|' + id, async () => webAddRecord(id)); }
   const op = e.target.closest('[data-wbopen]'); if (op) return openBookPage(op.dataset.wbopen);
+  const nt = e.target.closest('[data-wbnote]'); if (nt) { const [k, id] = nt.dataset.wbnote.split('|'); return webNoteAsk(k, id); }
+  const gn = e.target.closest('[data-wbgo]'); if (gn) return select(NBY.get(gn.dataset.wbgo));
   const pl = e.target.closest('[data-wbplace]'); if (pl) { refreshSpace(); return uniAsk('bk-' + pl.dataset.wbplace); }
 });
+
+/* ---------- a Wikipedia article as a note of your own ----------
+   ADD AS NOTE asks Wikipedia for the article's introduction, its short description and its picture,
+   then lets you choose the note's name and type, the note (or book, roadmap…) to link it to, or none,
+   and the bubble it belongs in, or none yet. The picture is kept encrypted like every picture. */
+const webArticleUrl = (k, title) => `${WEB_SRC[k].host}/wiki/${webE(String(title || '').replace(/ /g, '_'))}`;
+const webSameUrl = (a, b) => { try { return decodeURIComponent(a) === decodeURIComponent(b); } catch { return a === b; } };
+function webNoted(k, x) {
+  const s = S.web.noted && S.web.noted[k + '|' + x.id], n = s && NBY.get(s); if (n) return n;
+  return nodes.find(y => !y.private && (y.sources || []).some(o => webSameUrl(o.url, x.url))) || null;
+}
+async function webNoteData(k, id) {
+  const j = await webGet(`${WEB_SRC[k].host}/w/api.php?action=query&prop=extracts%7Cpageimages%7Cinfo%7Cdescription&exintro=1&explaintext=1&exsectionformat=plain&piprop=thumbnail%7Cname&pithumbsize=900&pilicense=free&inprop=url&redirects=1&format=json&formatversion=2&origin=*&pageids=${webE(id)}`);
+  const pg = (j?.query?.pages || [])[0];
+  if (!pg || pg.missing || !pg.extract) throw new Error('Wikipedia sent no text for this page.');
+  const pic = pg.thumbnail && /^https:\/\/upload\.wikimedia\.org\//.test(pg.thumbnail.source || '') ? { url: pg.thumbnail.source, name: String(pg.pageimage || '') } : null;
+  return { k, id: String(pg.pageid || id), title: String(pg.title), url: pg.fullurl || webArticleUrl(k, pg.title), rev: pg.lastrevid || '', desc: String(pg.description || ''), text: String(pg.extract).replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim(), pic };
+}
+// the places, as a list: suggested from the article's words first, then every layer, field and sub-topic
+function webPlaceOptions(sug, pick) {
+  const o = (id, label) => `<option value="${esc(id)}"${id === pick ? ' selected' : ''}>${esc(label)}</option>`;
+  return o('', 'Not placed yet: decide later')
+    + (sug.length ? `<optgroup label="Suggested from its words">${sug.map(x => o(x.id, uniName(x.id))).join('')}</optgroup>` : '')
+    + uniTree().map(L => `<optgroup label="${esc(L.name)}">${o(L.id, L.name + ' (the layer itself)')}${(L.kids || []).map(F => o(F.id, F.name) + (F.kids || []).map(x => o(x.id, '   › ' + x.name)).join('')).join('')}</optgroup>`).join('')
+    + (uniMixes().length ? `<optgroup label="Mixed topics">${uniMixes().map(m => o('mix/' + m.id, m.name)).join('')}</optgroup>` : '');
+}
+const webLinkable = () => nodes.filter(n => !n.seed && (!n.private || ['book', 'roadmap', 'board'].includes(n.type)));
+function webLinkList(q, sel, sug) {
+  const s = uniNorm(q).trim(), all = webLinkable();
+  const hits = s ? all.filter(n => uniNorm(n.title).includes(s)).slice(0, 8) : sug;
+  const row = n => `<label class="chk wblink"><input type="radio" name="wbln" value="${esc(n.slug)}"${sel === n.slug ? ' checked' : ''}> <span><bdi>${esc(n.title)}</bdi> <em class="tiny">${esc(tlab(n.type).toUpperCase())}</em></span></label>`;
+  return `<label class="chk wblink"><input type="radio" name="wbln" value=""${sel ? '' : ' checked'}> <span>No link</span></label>`
+    + (hits.length ? (s ? '' : '<p class="tiny wbsub">NAMED IN THE ARTICLE</p>') + hits.map(row).join('') : s ? `<p class="hint">No note called “${esc(q)}”.</p>` : '')
+    + (sel && !hits.some(n => n.slug === sel) && NBY.get(sel) ? row(NBY.get(sel)) : '');
+}
+function webNoteDlg() { let d = $('#wbnotedlg'); if (!d) { d = document.createElement('dialog'); d.id = 'wbnotedlg'; d.className = 'fdlg wide wbdlg'; d.setAttribute('aria-labelledby', 'wbnotedlg-h'); document.body.appendChild(d); } return d; }
+async function webNoteAsk(k, id) {
+  if (!canWrite()) return say(READ_ONLY_MSG);
+  const key = k + '|' + id; if (S.web.busy[key]?.on) return;
+  S.web.busy[key] = { on: true, msg: 'GETTING THE ARTICLE AND ITS PICTURE…' }; webDraw();
+  let a, blob = null;
+  try { a = await webNoteData(k, id); }
+  catch (e) { S.web.busy[key] = { on: false, msg: e.message, bad: true }; return webDraw(); }
+  if (a.pic) { try { const r = await webGet(a.pic.url, true); blob = await r.blob(); if (!/^image\//.test(blob.type) || blob.size > 15 * 1048576) blob = null; } catch { blob = null; } }
+  S.web.busy[key] = { on: false, msg: '' }; webDraw();
+  const norm = uniNorm(a.title + ' ' + a.text);
+  const same = webLinkable().filter(n => uniNorm(n.title) === uniNorm(a.title));
+  const named = [...same, ...webLinkable().filter(n => n.title.length >= 4 && !same.includes(n) && norm.includes(uniNorm(n.title))).sort((x, y) => y.title.length - x.title.length)].slice(0, 6);
+  const person = /\(\s*(c\.\s*)?\d{1,4}\s*[–-]\s*\d{1,4}\s*\)|\b(born|died)\b|\(\s*\d{3,4}\s*[–-]/i.test(a.desc + ' ' + a.text.slice(0, 200)) || /\b(born|died)\b/i.test(a.desc);
+  const types = TYPES.filter(t => !PRIVATE_TYPES.some(p => p.key === t.key));
+  const sug = uniSuggest({ title: a.title, tags: ['wikipedia'], aliases: [], files: [], rels: [], summary: a.desc, text: a.text, type: person ? 'person' : 'concept' }, 4);
+  const st = { link: '', q: '' }, d = webNoteDlg(), url = blob ? URL.createObjectURL(blob) : '';
+  d.innerHTML = `<h3 id="wbnotedlg-h">Add as a note</h3>
+    <p class="hint">From ${k === 'ar' ? 'Arabic' : 'English'} Wikipedia: its introduction${blob ? ' and its picture' : ''}, with the link and the licence. Saved encrypted with your notes.</p>
+    <div class="wbnote-top">${blob ? `<figure class="wbpic"><img src="${esc(url)}" alt=""><figcaption><label class="chk"><input type="checkbox" id="wbn-pic" checked> <span>Keep the picture</span></label></figcaption></figure>` : '<p class="hint wbnopic">This article has no free picture.</p>'}
+      <div class="wbnote-f"><div class="field"><label for="wbn-title">Name</label><input id="wbn-title" dir="auto" value="${esc(a.title)}"></div>
+        <div class="field"><label for="wbn-type">Type</label><select id="wbn-type">${types.map(t => `<option value="${esc(t.key)}"${t.key === (person ? 'person' : 'concept') ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select></div>
+        ${a.desc ? `<p class="tiny wbdesc" dir="auto">${esc(a.desc)}</p>` : ''}</div></div>
+    ${same.length ? `<p class="hint">You already have “<bdi>${esc(same[0].title)}</bdi>”. Link the new note to it below, or give the new one another name.</p>` : ''}
+    <div class="field"><label for="wbn-place">In which bubble</label><select id="wbn-place">${webPlaceOptions(sug, '')}</select>
+      ${sug.length ? `<div class="wbsug"><span class="tiny">SUGGESTED</span>${sug.map(x => `<button type="button" class="chip2" data-wbpl="${esc(x.id)}">${esc(uniName(x.id))}</button>`).join('')}</div>` : ''}</div>
+    <div class="field"><label for="wbn-q">Link it to</label><input id="wbn-q" type="search" dir="auto" placeholder="Find a note, a book or a roadmap…" autocomplete="off"><div id="wbn-links" class="wblinks" role="radiogroup" aria-label="Link it to">${webLinkList('', '', named)}</div></div>
+    <p class="wberr" id="wbn-err" hidden></p>
+    <div class="mkacts"><button class="btn go" id="wbn-go">ADD THE NOTE</button><button class="btn" id="wbn-x">CANCEL</button></div>`;
+  const close = () => { d.close(); if (url) URL.revokeObjectURL(url); };
+  d.onclose = () => { if (url) URL.revokeObjectURL(url); };
+  $('#wbn-q', d).oninput = e => { st.q = e.target.value; $('#wbn-links', d).innerHTML = webLinkList(st.q, st.link, named); };
+  $('#wbn-links', d).onchange = e => { if (e.target.name === 'wbln') st.link = e.target.value; };
+  $('#wbn-x', d).onclick = close;
+  const mark = v => d.querySelectorAll('[data-wbpl]').forEach(c => c.classList.toggle('on', c.dataset.wbpl === v));
+  d.querySelectorAll('[data-wbpl]').forEach(b => { b.onclick = () => { $('#wbn-place', d).value = b.dataset.wbpl; mark(b.dataset.wbpl); }; });
+  $('#wbn-place', d).onchange = e => mark(e.target.value);
+  $('#wbn-go', d).onclick = async () => {
+    const btn = $('#wbn-go', d), err = $('#wbn-err', d); btn.disabled = true; btn.textContent = 'SAVING…'; err.hidden = true;
+    try {
+      const n = await webMakeNote(a, { title: $('#wbn-title', d).value.trim() || a.title, type: $('#wbn-type', d).value, place: $('#wbn-place', d).value, link: st.link, blob: blob && $('#wbn-pic', d)?.checked ? blob : null });
+      close(); (S.web.noted ||= {})[key] = n.slug; webDraw();
+      say(`Added the note “${short(n.title, 50)}”, encrypted${n.place ? ', in ' + uniName(n.place) : ''}${st.link && NBY.get(st.link) ? ', linked to “' + short(NBY.get(st.link).title, 40) + '”' : ''}.`);
+    } catch (e2) { err.textContent = e2.message; err.hidden = false; btn.disabled = false; btn.textContent = 'ADD THE NOTE'; }
+  };
+  d.showModal(); $('#wbn-title', d).focus();
+}
+async function webMakeNote(a, o) {
+  const name = (cleanName(o.title) || 'Wikipedia').slice(0, 140);
+  let path = `Notes/${name}.md`, i = 2; while (noteStore().files[path]) path = `Notes/${name} (${i++}).md`;
+  let pic = '';
+  if (o.blob) { const ext = (o.blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg').replace(/\W.*$/, ''); pic = await storePicture(new File([o.blob], 'wikipedia.' + ext, { type: o.blob.type })); }
+  const file = a.pic && a.pic.name ? `${WEB_SRC[a.k].host}/wiki/File:${webE(a.pic.name.replace(/ /g, '_'))}` : '';
+  const credit = a.k === 'ar'
+    ? `من ويكيبيديا، الموسوعة الحرة: <${a.url}> (النسخة ${a.rev}، حُفظت ${TODAY}). النص متاح بموجب رخصة المشاع الإبداعي، النسبة، الترخيص بالمثل (CC BY-SA 4.0).${pic && file ? ` الصورة: <${file}> (ويكيميديا كومنز؛ مؤلفها وترخيصها في تلك الصفحة).` : ''}`
+    : `From Wikipedia, the free encyclopedia: <${a.url}> (revision ${a.rev}, saved ${TODAY}). Text available under the Creative Commons Attribution-ShareAlike licence (CC BY-SA 4.0).${pic && file ? ` Picture: <${file}> (Wikimedia Commons; its author and licence are on that page).` : ''}`;
+  const body = `${pic ? `![${mdEsc(a.title)}](pic:${pic})\n\n` : ''}${a.desc ? `*${mdEsc(a.desc)}*\n\n` : ''}${a.text}\n\n---\n\n${credit}\n`;
+  const fm = { ...(name !== o.title ? { title: o.title } : {}), type: o.type || 'concept', summary: short(a.desc || (a.text.match(/^[\s\S]*?[.!?؟](?=\s|$)/) || [a.text])[0], 240) || null, tags: ['wikipedia'], sources: [`[${a.k === 'ar' ? 'ويكيبيديا' : 'Wikipedia'}: ${a.title.replace(/[[\]]/g, '')}](${a.url})`], ...(o.place ? { place: o.place } : {}), status: 'draft', created: TODAY };
+  const j = await api('PUT', 'api/vault/file?path=' + encodeURIComponent(path), { fm, body, create: true });
+  applyModel(j.data);
+  const n = nodes.find(y => y.file === path); if (!n) throw new Error('The note was saved but isn’t on the map yet. Look for it in Space → Notes.');
+  if (o.link && NBY.get(o.link) && o.link !== n.slug) { (P.mylinks ||= []).push({ id: uid(), a: n.slug, b: o.link, label: 'related', created: TODAY }); changed(); refreshSpace(); }
+  return NBY.get(n.slug) || n;
+}
 
 /* ===== boot.js ===== */
 /* ---------- start ---------- */
