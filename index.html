@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-rQnQC1vFAOgf3nQFuH3aecLlXv91cTSh7zmncocoiw8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-fOqcLTumVhED692bRSV1w1VZXxcJwNSZxbZKkQFR++M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1902,7 +1902,7 @@ html.doshide #doshide{padding:0 12px;color:var(--fg)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-16 09:31 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-16 09:59 UTC</p>
     </div>
   </section>
 </div>
@@ -9664,6 +9664,7 @@ function drawUniverse() {
   const onScreen = (x, y, r) => x + r > 0 && x - r < W && y + r > 0 && y - r < H;
   // with a bubble selected, the rest of the universe steps back: what holds it, or sits in it, stays lit
   const lit = id => !S.uni || uniWithin(S.uni, id) || uniWithin(id, S.uni), fadeOf = id => lit(id) ? 1 : 0.3;
+  const seen = sr => sr >= 0.2 * Math.min(W, H); // zoomed in far enough to be looking at it
   G.layers.forEach((l, i) => {
     ctx.beginPath(); ctx.arc(ox, oy, l.r1 * k, 0, 6.283); if (l.r0) ctx.arc(ox, oy, l.r0 * k, 0, 6.283, true);
     if (i === 0) { const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, l.r1 * k); g.addColorStop(0, hexA(l.col, 0.12)); g.addColorStop(1, hexA(l.col, 0.025)); ctx.fillStyle = g; }
@@ -9678,7 +9679,7 @@ function drawUniverse() {
     m.fb.forEach(f => { const fx = T.applyX(f.x), fy = T.applyY(f.y), d = Math.hypot(fx - sx, fy - sy) || 1, fr = f.r * k; if (d < sr + fr) return; ctx.beginPath(); ctx.moveTo(sx + (fx - sx) / d * sr, sy + (fy - sy) / d * sr); ctx.lineTo(fx - (fx - sx) / d * fr, fy - (fy - sy) / d * fr); ctx.stroke(); });
     ctx.setLineDash([4, 3]); ctx.lineWidth = S.uni === m.id ? 1.6 : 1; ctx.strokeStyle = S.uni === m.id ? C.sel : hexA(C.fg, S.uniHover === m.id ? 0.9 : 0.5);
     ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 6.283); ctx.fillStyle = hexA(C.fg, 0.03); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
-    lab.push({ t: 'MIX · ' + uniCut(m.name, false, S.uni === m.id || S.uniHover === m.id).toUpperCase(), x: sx, y: sy - sr - 7, col: C.fg, pri: 3 + m.n, f: '500 10.5px ' + MONO, on: S.uni === m.id, fade: fadeOf(m.id) });
+    if (S.uni === m.id || S.uniHover === m.id || seen(sr)) lab.push({ t: 'MIX · ' + uniCut(m.name, false, S.uni === m.id || S.uniHover === m.id).toUpperCase(), x: sx, y: sy - sr - 7, col: C.fg, pri: 3 + m.n, f: '500 10.5px ' + MONO, on: S.uni === m.id, fade: fadeOf(m.id) });
   });
   G.fields.forEach(f => {
     const sx = T.applyX(f.x), sy = T.applyY(f.y), sr = f.r * k, id = f.gen ? f.layer : f.id, on = S.uni === id, hov = S.uniHover === id;
@@ -9694,20 +9695,21 @@ function drawUniverse() {
       ctx.setLineDash(s.n ? [] : [2, 3]); ctx.lineWidth = so ? 1.4 : 0.8; ctx.strokeStyle = so ? C.sel : hexA(f.col, S.uniHover === s.id ? 0.9 : s.n ? 0.5 : 0.24); ctx.stroke(); ctx.setLineDash([]);
       if (r > 8 && sr > 90 && (inside || S.uniHover === s.id)) lab.push({ t: uniCut(s.name, true, so || S.uniHover === s.id).toUpperCase(), x, y: s.n ? y - r - 4 : y + 3, col: s.n ? f.col : C.fg2, pri: s.n ? 1.5 : 0.5, f: (s.n ? '500 ' : '') + '9.5px ' + MONO, on: so, dim: !s.n });
     });
-    lab.push({ t: uniCut(f.name, false, on || hov).toUpperCase(), x: sx, y: sy - sr - (sr > 24 ? 18 : 7), col: f.col, pri: 2 + Math.min(40, f.n) / 10 + (on || hov ? 100 : 0), f: '500 11px ' + SANS, on, fade: hov ? 1 : fade, ar: sr > 24 ? uniCut(f.ar, false, on || hov) : '' });
+    // a field is named once you look at it: its layer or itself selected, something in it selected, pointed at, or zoomed into
+    if (on || hov || S.uni === f.layer || (S.uni && uniWithin(S.uni, id)) || seen(sr)) lab.push({ t: uniCut(f.name, false, on || hov).toUpperCase(), x: sx, y: sy - sr - (sr > 24 ? 18 : 7), col: f.col, pri: 2 + Math.min(40, f.n) / 10 + (on || hov ? 100 : 0), f: '500 11px ' + SANS, on, fade: hov ? 1 : fade, ar: sr > 24 ? uniCut(f.ar, false, on || hov) : '' });
   });
   // layer names at the top of each ring
   G.layers.forEach((l, i) => {
     let y = i === 0 ? oy - l.r1 * k + 18 : oy - l.r0 * k - 9;
     if (y - 6 < yMin && i) y = oy + l.r0 * k + 9; // its top is out of sight: name it at the bottom of its ring
-    lab.push({ t: `${l.name.toUpperCase()}${l.ar ? ' · \u2067' + l.ar + '\u2069' : ''}`, x: ox, y: y + 4, col: l.col, pri: 50, f: '500 10.5px ' + MONO, on: S.uni === l.id, band: true, fade: S.uni ? (lit(l.id) ? 0.7 : 0.25) : 0.5 }); // the rings' names stay in the background
+    lab.push({ t: `${l.name.toUpperCase()}${l.ar ? ' · \u2067' + l.ar + '\u2069' : ''}`, x: ox, y: y + 4, col: l.col, pri: 50, f: '600 14px ' + SANS, on: S.uni === l.id, band: true, fade: S.uni && !lit(l.id) ? 0.4 : 1 }); // the four main bubbles: always named, clearly
   });
   if (G.belt.n) lab.push({ t: 'NOT PLACED YET · SPACE → UNIVERSE → ORGANIZE EVERYTHING', x: ox, y: oy + (G.belt.r1 + 18) * k, col: C.fg2, pri: 40, f: '10px ' + MONO, fade: S.uni ? 0.25 : 0.45 });
   // names: the busiest first, never on top of each other (the notes' own names then keep clear of them)
   const placed = S.uniLbl = [];
   ctx.textAlign = 'center'; ctx.lineJoin = 'round';
   lab.sort((a, b) => b.pri - a.pri).forEach(o => {
-    ctx.font = o.f; const w = ctx.measureText(o.t).width, box = [o.x - w / 2, o.y - 10, w, 13];
+    ctx.font = o.f; const w = ctx.measureText(o.t).width, box = o.band ? [o.x - w / 2, o.y - 13, w, 17] : [o.x - w / 2, o.y - 10, w, 13];
     if (o.y - 10 < yMin || o.y > yMax || o.x + w / 2 < 0 || o.x - w / 2 > W) return;
     if (!o.on && placed.some(q => overlap(box, q))) return;
     placed.push(box);
