@@ -1384,6 +1384,18 @@ button.oltitle:hover{color:var(--signal-text)}
 .stlesson .sttext{border-bottom:1px dashed var(--inkrule);padding-bottom:10px;margin-bottom:14px;color:var(--ink2)}
 .stlesson .lead{font-size:17px;margin:0 0 6px}.stlesson .hint{color:var(--ink2)}
 .stlesson .btn{color:var(--ink);border-color:var(--ink2)}.stlesson .btn.go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* notes on paper (a lesson, and a source opened beside it in the study view): the colours a note uses on the dark map
+   are written in ink here, so bold text in a table, quotes, highlights, code, callouts and Arabic headings stay readable */
+.stlesson .prose td strong,.stview .stvtext td strong{color:var(--ink)}
+.stlesson .prose th,.stview .stvtext th{color:var(--ink2)}
+.stlesson .prose td,.stview .stvtext td{border-bottom-color:var(--inkrule)}
+.stview .stvtext{color:var(--ink)}
+.stview .stvtext blockquote{border-left-color:var(--ink);color:var(--ink2)}
+.stview .stvtext mark{color:var(--ink);background:color-mix(in srgb,var(--signal) 70%,transparent)}
+.stview .stvtext code{background:var(--paper2);color:var(--ink)}
+.stlesson .prose blockquote.callout,.stview .stvtext blockquote.callout{background:var(--paper2);border-left-color:var(--inkrule)}
+.stlesson .prose blockquote.callout .ct,.stview .stvtext blockquote.callout .ct{color:var(--ink2)}
+.stlesson .prose[dir="rtl"] :is(h1,h2,h3,h4,h5,h6),.stview .stvtext[dir="rtl"] :is(h1,h2,h3,h4,h5,h6){color:var(--ink)}
 .stsrc{display:grid;gap:12px;align-content:start;min-width:0}
 .stcard{border:1px solid var(--rule);background:var(--panel);padding:12px 14px;display:grid;gap:6px}
 .stcard.on{border-color:var(--signal)}
@@ -1902,7 +1914,7 @@ html.doshide #doshide{padding:0 12px;color:var(--fg)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-16 09:59 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-19 15:02 UTC</p>
     </div>
   </section>
 </div>
