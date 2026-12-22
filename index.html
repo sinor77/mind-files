@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-dKoXS9qQoB3mVr4H1T6YptdjJpPvUhVUzDBaCga/1hk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-/6KJw0Acp6kuGnEmhURA1HKN0nzuRuO7KLVf4R1Isxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,7 +34,7 @@
 #person .pb-crumbs{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #person .pb-crumbs i{font-style:normal;color:var(--fg3);margin:0 6px}
 #person .pb-crumbs b{font-weight:400;color:var(--signal)}
-#person .pb-tools{margin-left:auto;display:flex;gap:16px;align-items:center}
+#person .pb-tools{margin-inline-start:auto;display:flex;gap:16px;align-items:center}
 #person .pb-find{display:flex;align-items:center;gap:8px}
 #person .pb-find:before{content:"/";font-family:var(--mono);font-size:12px;color:var(--signal)}
 #person .pb-find input{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--fg);font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:6px 0;width:190px;outline:none;-webkit-appearance:none;appearance:none}
@@ -76,7 +76,7 @@
 #person .pb-half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
 #person .pb-zone{min-width:0}
 #person .pb-zhead{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:18px}
-#person .pb-zlab{display:inline-flex;align-items:center;gap:9px;background:var(--signal);color:var(--on-signal);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;padding:5px 11px 5px 8px;margin:0;line-height:1.3;text-transform:uppercase}
+#person .pb-zlab{display:inline-flex;align-items:center;gap:9px;background:var(--signal);color:var(--on-signal);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;padding-block:5px;padding-inline:8px 11px;margin:0;line-height:1.3;text-transform:uppercase}
 #person .pb-zpin{width:9px;height:9px;border-radius:50%;background:var(--on-signal);flex:none}
 #person .pb-zlab .n{opacity:.55}
 #person .pb-zsub{font-size:12.5px;color:var(--fg2);margin:0;line-height:1.4}
@@ -86,7 +86,7 @@
 #person .lay-compact .pb-cards{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:20px 14px}
 #person .lay-time .pb-cards{grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:26px 14px}
 /* cards */
-#person .pb-card{--r:0deg;position:relative;display:block;width:100%;text-align:left;background:var(--paper);color:var(--ink);padding:17px 15px 13px;border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .18s ease,box-shadow .18s ease,opacity .2s ease,outline-color .2s ease;outline:2px solid transparent;outline-offset:3px;line-height:1.4;font-family:var(--sans)}
+#person .pb-card{--r:0deg;position:relative;display:block;width:100%;text-align:start;background:var(--paper);color:var(--ink);padding:17px 15px 13px;border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .18s ease,box-shadow .18s ease,opacity .2s ease,outline-color .2s ease;outline:2px solid transparent;outline-offset:3px;line-height:1.4;font-family:var(--sans)}
 #person .pb-card:hover,#person .pb-card:focus-visible{transform:rotate(0deg) translateY(-2px);box-shadow:0 18px 36px rgba(0,0,0,.66);z-index:3}
 #person .pb-card:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8b,var(--red) 55%,#5e0615);box-shadow:0 2px 3px rgba(0,0,0,.55);z-index:2}
 #person .pb-card.sel,#person .pb-card.hit{outline-color:var(--signal)}
@@ -148,7 +148,7 @@
 #person .pb-nm{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;margin-top:10px;text-transform:uppercase;line-height:1.35}
 #person .pb-parn{font-family:var(--pb-ard);font-size:25px;direction:rtl;text-align:right;line-height:1.35;margin-top:1px}
 #person .pb-role{font-size:11.5px;color:#4a4740;margin-top:1px}
-#person .pb-stamp2{position:absolute;right:16px;top:58%;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--red);border:1.5px solid var(--red);padding:2px 7px;transform:rotate(-9deg);pointer-events:none;background:rgba(216,206,178,.94);box-shadow:0 2px 6px rgba(0,0,0,.35);text-transform:uppercase}
+#person .pb-stamp2{position:absolute;inset-inline-end:16px;top:58%;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--red);border:1.5px solid var(--red);padding:2px 7px;transform:rotate(-9deg);pointer-events:none;background:rgba(216,206,178,.94);box-shadow:0 2px 6px rgba(0,0,0,.35);text-transform:uppercase}
 #person .pb-acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
 #person .pb-acts label,#person .pb-acts button{font-family:var(--mono);font-size:9px;letter-spacing:.1em;border:1px solid #1b1a16;padding:5px 8px;cursor:pointer;color:#1b1a16;background:transparent;text-transform:uppercase}
 #person .pb-acts label:hover,#person .pb-acts button:hover{background:#1b1a16;color:#d8ceb2}
@@ -158,17 +158,17 @@
 #person .pb-srcz details{background:var(--panel);border:1px solid var(--rule);padding:14px 18px}
 #person .pb-srcz summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--fg2);text-transform:uppercase}
 #person .pb-srcz summary:hover{color:var(--signal)}
-#person .pb-srcl{margin:14px 0 0;padding-left:30px;columns:2 420px;column-gap:40px;font-size:12.5px;line-height:1.5;color:var(--fg-soft)}
+#person .pb-srcl{margin:14px 0 0;padding-inline-start:30px;columns:2 420px;column-gap:40px;font-size:12.5px;line-height:1.5;color:var(--fg-soft)}
 #person .pb-srcl li{break-inside:avoid;margin:0 0 7px}
 #person .pb-srcl a{color:var(--fg);text-decoration-color:var(--fg3);text-underline-offset:3px;overflow-wrap:anywhere}
 #person .pb-srcl a:hover{color:var(--signal)}
 #person .pb-method{font-size:12.5px;color:var(--fg2);line-height:1.55;max-width:900px;margin:0 0 14px}
 /* the side panel: below the header, a sheet from the bottom on phones */
-#person .pb-drawer{position:fixed;top:var(--top);right:0;bottom:0;width:min(470px,100%);z-index:30;background:var(--paper);color:var(--ink);box-shadow:-24px 0 70px rgba(0,0,0,.65);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:28px 28px 48px;animation:pbslide .22s ease}
+#person .pb-drawer{position:fixed;top:var(--top);inset-inline-end:0;bottom:0;width:min(470px,100%);z-index:30;background:var(--paper);color:var(--ink);box-shadow:-24px 0 70px rgba(0,0,0,.65);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:28px 28px 48px;animation:pbslide .22s ease}
 @keyframes pbslide{from{transform:translateX(28px);opacity:0}}
-#person .pb-x{position:absolute;top:10px;right:12px;width:38px;height:38px;font-size:26px;line-height:1;color:var(--ink2);border-radius:50%}
+#person .pb-x{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;font-size:26px;line-height:1;color:var(--ink2);border-radius:50%}
 #person .pb-x:hover{background:var(--paper2);color:var(--ink)}
-#person .pb-dk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase;padding-right:40px}
+#person .pb-dk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase;padding-inline-end:40px}
 #person .pb-dt{font-size:23px;font-weight:700;line-height:1.2;margin:12px 0 6px;letter-spacing:-.01em}
 #person .pb-darl{font-family:var(--pb-ard);font-size:22px;line-height:1.6;direction:rtl;text-align:right;margin:4px 0 10px}
 #person .pb-dpub{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink2);text-transform:uppercase;margin:0 0 12px}
@@ -180,11 +180,11 @@
 #person .pb-dd p{font-size:14.5px;line-height:1.62;margin:0 0 12px}
 #person .pb-dsec{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--inkrule)}
 #person .pb-chips{display:flex;flex-wrap:wrap;gap:6px}
-#person .pb-chip{font-family:var(--mono);font-size:10px;letter-spacing:.04em;border:1px solid var(--ink);padding:5px 9px;border-radius:999px;text-align:left;line-height:1.3}
+#person .pb-chip{font-family:var(--mono);font-size:10px;letter-spacing:.04em;border:1px solid var(--ink);padding:5px 9px;border-radius:999px;text-align:start;line-height:1.3}
 #person .pb-chip:hover{background:var(--ink);color:var(--paper)}
-#person .pb-chip i{font-style:normal;color:var(--red);margin-right:5px}
+#person .pb-chip i{font-style:normal;color:var(--red);margin-inline-end:5px}
 #person .pb-chip:hover i{color:var(--signal)}
-#person .pb-dsrc{margin:0;padding-left:22px;font-size:13px;line-height:1.5}
+#person .pb-dsrc{margin:0;padding-inline-start:22px;font-size:13px;line-height:1.5}
 #person .pb-dsrc li{margin:0 0 6px}
 #person .pb-dsrc a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
 #person .pb-dsteps{list-style:none;padding:0;margin:0}
@@ -208,11 +208,11 @@
 #person .pb-ditem .p{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink2);text-transform:uppercase}
 #person .pb-ditem p{font-size:14px;line-height:1.62;margin:6px 0}
 #person .pb-ditem .pb-dq{margin:8px 0}
-#person .pb-dossier sup a{font-family:var(--mono);font-size:9.5px;color:var(--red);text-decoration:none;margin-left:2px}
+#person .pb-dossier sup a{font-family:var(--mono);font-size:9.5px;color:var(--red);text-decoration:none;margin-inline-start:2px}
 #person .pb-dtl{list-style:none;padding:0;margin:0}
 #person .pb-dtl li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--inkrule);font-size:14px;line-height:1.5}
 #person .pb-dtl li b{font-family:var(--mono);font-weight:500}
-#person .pb-dsrcs{font-size:12.5px;line-height:1.5;padding-left:26px}
+#person .pb-dsrcs{font-size:12.5px;line-height:1.5;padding-inline-start:26px}
 #person .pb-dsrcs li{margin-bottom:5px}
 #person .pb-dsrcs li.on{background:rgba(232,255,0,.45)}
 #person .pb-dsrcs a{color:var(--ink);overflow-wrap:anywhere}
@@ -223,7 +223,7 @@
 #people .pbshelf-h{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:18px}
 #people .pbshelf-h .cardh{flex:0 1 auto;margin:0}
 #people .pbshelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px;margin:0 0 16px}
-#people .pbtile{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--paper);color:var(--ink);padding:12px;border:0;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(-.6deg);cursor:pointer;font:inherit;transition:transform .18s ease}
+#people .pbtile{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;text-align:start;background:var(--paper);color:var(--ink);padding:12px;border:0;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(-.6deg);cursor:pointer;font:inherit;transition:transform .18s ease}
 #people .pbtile:nth-child(2n){transform:rotate(.7deg)}
 #people .pbtile:hover,#people .pbtile:focus-visible{transform:translateY(-2px);outline:2px solid var(--signal);outline-offset:3px}
 #people .pbtile:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8b,var(--red) 55%,#5e0615);box-shadow:0 2px 3px rgba(0,0,0,.55)}
@@ -248,7 +248,7 @@
 @media (max-width:759px){
   #person .pb-bar{flex-wrap:wrap;gap:8px 14px;padding:8px 2px}
   #person .pb-crumbs{display:none}
-  #person .pb-tools{width:100%;margin-left:0;justify-content:space-between}
+  #person .pb-tools{width:100%;margin-inline-start:0;justify-content:space-between}
   #person .pb-find input{width:min(42vw,200px)}
   #person .pb-subject{grid-template-columns:minmax(0,1fr);padding:22px 0 4px;gap:12px}
   #person .pb-arn{text-align:right}
@@ -258,7 +258,7 @@
   #person .pb-col.center .pb-photo{margin:16px auto 0}
   #person .pb-half{grid-template-columns:minmax(0,1fr)}
   #person .pb-strings,#person .pb-rels{display:none}
-  #person .pb-zone{border-left:1px solid rgba(232,255,0,.4);padding-left:14px}
+  #person .pb-zone{border-inline-start:1px solid rgba(232,255,0,.4);padding-inline-start:14px}
   #person .pb-card{transform:none}
   #person .lay-grid .pb-cards,#person .lay-compact .pb-cards{grid-template-columns:minmax(0,1fr)}
   #person .lay-time .pb-cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
@@ -266,9 +266,47 @@
   @keyframes pbup{from{transform:translateY(30px);opacity:0}}
   #person .pb-dossier{margin:12px 0 40px;padding:28px 20px 40px}
   #person .pb-dname{font-size:28px}
-  #person .pb-srcl{columns:1;padding-left:24px}
+  #person .pb-srcl{columns:1;padding-inline-start:24px}
   #people .pbshelf-row{grid-template-columns:minmax(0,1fr)}
 }
+/* an Arabic board: right to left, Arabic type, no letter-spacing or capitals (they break joined letters) */
+#person .pb-rtl{--mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Menlo,Consolas,monospace;--sans:"IBM Plex Sans Arabic","Hanken Grotesk",Tahoma,"Segoe UI",sans-serif;font-family:var(--sans)}
+#person .pb-rtl *{letter-spacing:0!important;text-transform:none}
+#person .pb-rtl .pb-lat,#person .pb-rtl .pb-dlat{letter-spacing:.1em!important}
+#person .pb-rtl .pb-nm{letter-spacing:.07em!important}
+#person .pb-rtl .pb-zlab,#person .pb-rtl .pb-seg button,#person .pb-rtl .pb-back,#person .pb-rtl .pb-crumbs,#person .pb-rtl .pb-meta,#person .pb-rtl .pb-dsec,#person .pb-rtl .pb-dh{font-family:var(--pb-ar);font-weight:600}
+#person .pb-rtl .pb-zlab{font-size:13.5px;padding-block:3px 5px}
+#person .pb-rtl .pb-meta,#person .pb-rtl .pb-crumbs,#person .pb-rtl .pb-back,#person .pb-rtl .pb-seg button{font-size:12.5px}
+#person .pb-rtl .pb-kick,#person .pb-rtl .pb-more,#person .pb-rtl .pb-pub,#person .pb-rtl .pb-dk,#person .pb-rtl .pb-dpub,#person .pb-rtl .pb-ditem .p,#person .pb-rtl .pb-dhead .m,#person .pb-rtl .pb-acts label,#person .pb-rtl .pb-acts button,#person .pb-rtl .pb-lab,#person .pb-rtl .pb-own,#person .pb-rtl .pb-rel,#person .pb-rtl .pb-chip,#person .pb-rtl .pb-srcz summary,#person .pb-rtl #pb-qn{font-family:var(--pb-ar);font-size:11.5px}
+#person .pb-rtl .pb-stamp{font-family:var(--pb-ar);font-size:10.5px;font-weight:600;line-height:1.35;padding:1px 6px 2px;transform:rotate(3deg)}
+#person .pb-rtl .pb-stamp2{font-family:var(--pb-ar);font-size:14px;font-weight:700;transform:rotate(9deg)}
+#person .pb-rtl .pb-h1{font-family:var(--pb-ard);font-weight:700;font-size:clamp(32px,4.4vw,54px);line-height:1.3}
+#person .pb-rtl .pb-lat,#person .pb-rtl .pb-dlat{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);text-align:start;margin:2px 0 8px}
+#person .pb-rtl .pb-dlat{color:var(--ink2)}
+#person .pb-rtl .pb-ttl{font-size:15.5px;line-height:1.45;font-weight:600}
+#person .pb-rtl .pb-txt{font-size:14px;line-height:1.7}
+#person .pb-rtl .k-idea .pb-txt{font-size:17px;line-height:1.75}
+#person .pb-rtl .pb-sum,#person .pb-rtl .pb-dd,#person .pb-rtl .pb-dossier p,#person .pb-rtl .pb-method{line-height:1.85}
+#person .pb-rtl .pb-steps li{font-size:13.5px;line-height:1.6}
+#person .pb-rtl .k-book .pb-ttl{font-family:var(--pb-ard);font-size:19px;line-height:1.5;font-weight:700}
+#person .pb-rtl .k-edition .pb-ttl{font-family:var(--pb-ard);font-size:17px;line-height:1.5;font-weight:700}
+#person .pb-rtl .k-book:before{left:calc(50% - 29px)}
+#person .pb-rtl .pb-spine .v{font-family:var(--pb-ar);font-size:11px;transform:none}
+#person .pb-rtl .pb-nm{font-size:10px;letter-spacing:.07em;text-transform:uppercase;margin-top:2px}
+#person .pb-rtl .pb-parn{margin-top:10px;text-align:right}
+#person .pb-rtl .pb-role{font-size:13px}
+#person .pb-rtl .pb-photo{transform:rotate(2deg)}
+#person .pb-rtl .pb-dt{font-size:24px;line-height:1.45}
+#person .pb-rtl .pb-dname{font-family:var(--pb-ard);font-size:42px;line-height:1.3}
+#person .pb-rtl .pb-drawer{box-shadow:24px 0 70px rgba(0,0,0,.65);animation-name:pbslider}
+@keyframes pbslider{from{transform:translateX(-28px);opacity:0}}
+#person .pb-rtl .pb-find input::placeholder{font-size:12px;letter-spacing:0;font-family:var(--pb-ar)}
+@media (max-width:759px){#person .pb-rtl .pb-drawer{animation-name:pbup;box-shadow:0 -24px 70px rgba(0,0,0,.65)}#person .pb-rtl .pb-dname{font-size:32px}}
+/* on the shelf: an Arabic board's tile reads right to left too */
+#people .pbtile.ar b{font-family:"Amiri","Traditional Arabic",serif;font-size:22px;line-height:1.4;font-weight:700}
+#people .pbtile.ar .tiny,#people .pbtile.ar .pbtile-role{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;letter-spacing:0;text-transform:none;font-size:11.5px}
+#people .pbtile.ar .pbtile-role{font-size:13px}
+#people .pbtile-lat{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);direction:ltr;text-align:right;margin:2px 0 4px}
 </style>
 <style>/* Layout: one full-bleed network canvas; filter rail left, dossier right, layout strip bottom. Pages slide over the map. Single dark world by design; files open as paper. */
 :root{
@@ -2163,7 +2201,7 @@ html.doshide #doshide{padding:0 12px;color:var(--fg)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-22 21:16 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-22 21:35 UTC</p>
     </div>
   </section>
 </div>
@@ -8835,16 +8873,62 @@ document.addEventListener('click', e => {
    The board shows only what is in the file and makes no requests of its own: a source opens in your
    browser only when you click its link. */
 const PB_CONF = { confirmed: 'Confirmed', one: 'One source', contested: 'Contested', reading: 'Reading' };
-const PB_HELP = { confirmed: 'two or more sources agree', one: 'only one source, or relayed by someone else', contested: 'disputed, or an opponent’s claim', reading: 'an interpretation that ties other cards together, not a sourced fact' };
-const PB_SHORT = { who: 'File', thoughts: 'Thought', idea: 'Core', prefs: 'Trait', books: 'Book', editions: 'Edition', opinions: 'Position', time: 'Year', people: 'Person', leads: 'Lead' };
+// a board speaks the person's own language: Arabic for an Arabic-speaking person, English otherwise
+// (the file says which, in "lang"). Everything on the board follows it: the cards, the labels, the
+// direction of the page and the dates. The rest of the app stays as it is.
+const pbN = (n, f) => { const m = n % 100; return n === 1 ? f[0] : n === 2 ? f[1] : m >= 3 && m <= 10 ? `${n} ${f[2]}` : `${n} ${f[3]}`; };
+const PB_UI = {
+  en: {
+    conf: PB_CONF,
+    help: { confirmed: 'two or more sources agree', one: 'only one source, or relayed by someone else', contested: 'disputed, or an opponent’s claim', reading: 'an interpretation that ties other cards together, not a sourced fact' },
+    short: { who: 'File', thoughts: 'Thought', idea: 'Core', prefs: 'Trait', books: 'Book', editions: 'Edition', opinions: 'Position', time: 'Year', people: 'Person', leads: 'Lead' },
+    card: 'Card', shelf: 'On your shelf', book: 'Book', edition: 'Edition', year: 'Year', pages: n => n + ' pages',
+    nSrc: n => `<b>${n}</b> source${n > 1 ? 's' : ''}`, nStr: n => `<b>${n}</b> string${n > 1 ? 's' : ''}`, noSrc: 'no source', open: 'open →',
+    subject: 'SUBJECT', addPhoto: 'Add a photo', changePhoto: 'Change photo', remove: 'Remove', photoHint: 'Choose or drop a picture. It is encrypted with the rest of your vault.',
+    sources: 'SOURCES', sourcesSub: 'Where every card comes from', showAll: n => `Show all ${n} sources`, srcLine: 'Sources',
+    dhead: (c, d) => `MIND.F1LES · Detective · person dossier · case ${c} · ${d}`,
+    back: '← People', crumb: 'PERSON BOARD', caseW: 'CASE', find: 'Find on the board', board: 'BOARD', dossier: 'DOSSIER', view: 'View',
+    meta: (c, o, u) => `Case <b>${c}</b> · person board · opened ${o}${u ? ` · updated ${u}` : ''}`,
+    notes: 'What your notes say', file: 'Download the file', del: 'Delete the board', delAgain: 'CLICK AGAIN TO DELETE',
+    steps: 'The steps', strings: n => `Strings on the board · ${n}`, notTied: 'Not tied to another card.', srcs: n => `Sources · ${n}`,
+    readingNote: 'An interpretation of the cards it links to.', none: 'Nothing found yet.', openBook: 'Open the book', onShelf: 'On your shelf: ',
+    found: n => `${n} FOUND`, close: 'Close', details: 'Card details',
+    tile: p => `CASE ${p.case} · ${p.items.length} CARDS · ${p.sources.length} SOURCES`
+  },
+  ar: {
+    conf: { confirmed: 'مؤكَّد', one: 'مصدر واحد', contested: 'محلّ خلاف', reading: 'قراءة' },
+    help: { confirmed: 'يتّفق عليه مصدران أو أكثر', one: 'مصدر واحد فقط، أو منقول عن غيره', contested: 'متنازَع فيه، أو قولُ خصم', reading: 'تفسيرٌ يربط بين بطاقات أخرى، وليس واقعةً موثّقة' },
+    short: { who: 'ملف', thoughts: 'فكرة', idea: 'الجوهر', prefs: 'سِمة', books: 'كتاب', editions: 'تحقيق', opinions: 'موقف', time: 'سنة', people: 'شخص', leads: 'سؤال' },
+    card: 'بطاقة', shelf: 'في مكتبتك', book: 'كتاب', edition: 'تحقيق', year: 'سنة', pages: n => pbN(n, ['صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة']),
+    nSrc: n => pbN(n, ['مصدر واحد', 'مصدران', 'مصادر', 'مصدرًا']).replace(/^(\d+)/, '<b>$1</b>'), nStr: n => pbN(n, ['خيط واحد', 'خيطان', 'خيوط', 'خيطًا']).replace(/^(\d+)/, '<b>$1</b>'), noSrc: 'بلا مصدر', open: 'افتح ←',
+    subject: 'صاحب الملف', addPhoto: 'أضف صورة', changePhoto: 'غيّر الصورة', remove: 'أزِل', photoHint: 'اختر صورة أو اسحبها إلى هنا. تُشفَّر مع بقية خزنتك.',
+    sources: 'المصادر', sourcesSub: 'من أين جاءت كل بطاقة', showAll: n => `اعرض المصادر كلها (${n})`, srcLine: 'المصادر',
+    dhead: (c, d) => `MIND.F1LES · التحرّي · ملف شخص · القضية ${c} · ${d}`,
+    back: '→ الأشخاص', crumb: 'لوحة شخص', caseW: 'القضية', find: 'ابحث في اللوحة', board: 'اللوحة', dossier: 'الملف', view: 'طريقة العرض',
+    meta: (c, o, u) => `القضية <b>${c}</b> · لوحة شخص · فُتحت في ${o}${u ? ` · حُدِّثت في ${u}` : ''}`,
+    notes: 'ماذا تقول ملاحظاتك', file: 'نزّل الملف', del: 'احذف اللوحة', delAgain: 'اضغط مرة أخرى للحذف',
+    steps: 'الخطوات', strings: n => `الخيوط على اللوحة · ${n}`, notTied: 'غير مربوطة ببطاقة أخرى.', srcs: n => `المصادر · ${n}`,
+    readingNote: 'قراءةٌ تربط بين البطاقات المتصلة بها.', none: 'لم يُعثر على شيء بعد.', openBook: 'افتح الكتاب', onShelf: 'في مكتبتك: ',
+    found: n => `${n} نتيجة`, close: 'إغلاق', details: 'تفاصيل البطاقة',
+    tile: p => `القضية ${p.case} · ${pbN(p.items.length, ['بطاقة واحدة', 'بطاقتان', 'بطاقات', 'بطاقة'])} · ${pbN(p.sources.length, ['مصدر واحد', 'مصدران', 'مصادر', 'مصدرًا'])}`
+  }
+};
+const pbL = p => p && p.lang === 'ar' ? 'ar' : 'en';
+const pbU = p => PB_UI[pbL(p)];
+const pbDate = (p, d) => { if (pbL(p) !== 'ar') return fmtDate(d); try { return new Intl.DateTimeFormat('ar-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z')); } catch { return d; } };
 const PB_KINDS = ['idea', 'thread', 'book', 'edition', 'time', 'person', 'lead', 'note'];
 const PB_ORDER = ['idea', 'who', 'thoughts', 'opinions', 'prefs', 'books', 'editions', 'time', 'people', 'leads'];
 const PB_PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const PB_SIL = `<svg viewBox="0 0 70 90" aria-hidden="true"><rect width="70" height="90" fill="#2a2926"/>${Array.from({ length: 7 }, (_, i) => `<line x1="${i * 10 + 5}" y1="0" x2="${i * 10 + 5}" y2="90" stroke="#34332f" stroke-width=".4"/>`).join('')}${Array.from({ length: 9 }, (_, i) => `<line x1="0" y1="${i * 10 + 5}" x2="70" y2="${i * 10 + 5}" stroke="#34332f" stroke-width=".4"/>`).join('')}<circle cx="35" cy="34" r="13" fill="#4a4842"/><path d="M9 90C9 66 21 55 35 55S61 66 61 90Z" fill="#4a4842"/><text x="35" y="86" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="4.2" letter-spacing=".6" fill="#8d8a80">NO PHOTO YET</text></svg>`;
+// the empty photo says so in the board's language
+const pbSil = p => pbL(p) === 'ar' ? PB_SIL.replace(/<text[^>]*>NO PHOTO YET<\/text>/, '<text x="35" y="86" text-anchor="middle" font-family="IBM Plex Sans Arabic,Tahoma,sans-serif" font-size="5.6" fill="#8d8a80">لا صورة بعد</text>') : PB_SIL;
 S.pb = { id: null, view: 'board', active: null, hover: null, del: false };
 const pbList = () => (P && Array.isArray(P.people) ? P.people : []);
 const pbGet = id => pbList().find(p => p.id === id) || null;
-const pbName = p => p.name.en || p.name.ar || 'Unnamed';
+const pbName = p => (pbL(p) === 'ar' ? p.name.ar || p.name.en : p.name.en || p.name.ar) || 'Unnamed';
+// the name in the other script, under the main one
+const pbOther = p => p.name.ar && p.name.en ? (pbL(p) === 'ar' ? p.name.en : p.name.ar) : '';
+const pbRole = p => (pbL(p) === 'ar' ? p.role.ar || p.role.en : p.role.en || p.role.ar) || '';
 
 // the file, checked piece by piece: only text, numbers and web links get through, and every card,
 // string and source must point at something that exists
@@ -8883,7 +8967,7 @@ function readPersonFile(spec) {
   const board = {
     kind: 'person', slug, case: /^[A-Z]{1,3}-\d{1,4}$/.test(spec.case || '') ? spec.case : '', opened: /^\d{4}-\d{2}-\d{2}$/.test(spec.opened || '') ? spec.opened : TODAY,
     name, aliases: [...new Set(arr(spec.aliases, 20).map(a => cs(a, 160)).filter(Boolean))], role: { en: cs(spec.role && spec.role.en, 160), ar: cs(spec.role && spec.role.ar, 160) },
-    stamp: cs(spec.stamp, 24), summary: cs(spec.summary, 3000), method: cs(spec.method, 3000), zones: zones.filter(z => items.some(i => i.zone === z.id)), items, sources
+    lang: spec.lang === 'ar' ? 'ar' : 'en', stamp: cs(spec.stamp, 24), summary: cs(spec.summary, 3000), method: cs(spec.method, 3000), zones: zones.filter(z => items.some(i => i.zone === z.id)), items, sources
   };
   if (typeof spec.photo === 'string' && spec.photo.length < 1500000 && PB_PHOTO.test(spec.photo)) board.photo = spec.photo;
   return board;
@@ -8923,9 +9007,9 @@ function pbShelf() {
   const ps = pbList();
   return `<section class="pbshelf"><div class="pbshelf-h"><span class="tiny">${ps.length ? plural(ps.length, 'board').toUpperCase() : 'NO BOARDS YET'}</span>
     <label class="btn go" for="pb-import" tabindex="0" data-pb-write>Add a person board file…</label><input id="pb-import" type="file" accept=".json,application/json" hidden></div>
-    ${ps.length ? `<div class="pbshelf-row">${ps.map(p => `<button class="pbtile" data-pb-open="${esc(p.id)}"><span class="pbtile-pic">${p.photo ? `<img alt="" src="${esc(p.photo)}">` : PB_SIL}</span><span class="pbtile-b"><span class="tiny">CASE ${esc(p.case)} · ${p.items.length} CARDS · ${p.sources.length} SOURCES</span><b>${esc(pbName(p))}</b>${p.name.ar && p.name.en ? `<span class="pbtile-ar" lang="ar" dir="rtl">${esc(p.name.ar)}</span>` : ''}<span class="pbtile-role">${esc(p.role.en)}</span></span></button>`).join('')}</div>`
+    ${ps.length ? `<div class="pbshelf-row">${ps.map(p => `<button class="pbtile${pbL(p) === 'ar' ? ' ar' : ''}" data-pb-open="${esc(p.id)}" lang="${pbL(p)}" dir="${pbL(p) === 'ar' ? 'rtl' : 'ltr'}"><span class="pbtile-pic">${p.photo ? `<img alt="" src="${esc(p.photo)}">` : pbSil(p)}</span><span class="pbtile-b"><span class="tiny">${esc(pbU(p).tile(p))}</span><b>${esc(pbName(p))}</b>${pbOther(p) ? `<span class="${pbL(p) === 'ar' ? 'pbtile-lat' : 'pbtile-ar'}" dir="${pbL(p) === 'ar' ? 'ltr' : 'rtl'}" lang="${pbL(p) === 'ar' ? 'en' : 'ar'}">${esc(pbOther(p))}</span>` : ''}<span class="pbtile-role">${esc(pbRole(p))}</span></span></button>`).join('')}</div>`
       : '<p class="empty-state">No person boards yet. When Claude sends you a person board file (its name ends in <code>.person.json</code>), save it on this device, then press <b>Add a person board file…</b> and choose it. The board opens straight away.</p>'}
-    <p class="hint">To make a board, name a person and their role to Claude in a chat: Claude researches them on the web and sends back one file to add here. Nothing from your notes is used, and the board is encrypted with the rest of your vault, like your detective boards.</p></section>`;
+    <p class="hint">To make a board, name a person and their role to Claude in a chat: Claude researches them on the web and sends back one file to add here. A board comes in the person’s own language: Arabic for an Arabic-speaking person, English for everyone else. Nothing from your notes is used, and the board is encrypted with the rest of your vault, like your detective boards.</p></section>`;
 }
 function renderPeople() {
   pages.people.innerHTML = `<div class="wrap">${pageHead('People', `${plural(pbList().length, 'person board').toUpperCase()} · ENCRYPTED IN YOUR VAULT`)}${pbShelf()}</div>`;
@@ -8934,13 +9018,13 @@ function renderPeople() {
 /* ---------- the board ---------- */
 const pbRot = id => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0; return ((((h % 29) + 29) % 29) / 10 - 1.4).toFixed(2) + 'deg'; };
 const pbKind = i => i.kind || ({ books: 'book', editions: 'edition', time: 'time', people: 'person', leads: 'lead' }[i.zone]) || 'note';
-const pbStamp = c => PB_CONF[c] ? `<span class="pb-stamp ${c}" title="${esc(PB_HELP[c])}">${PB_CONF[c]}</span>` : '';
+const pbStamp = c => PB_CONF[c] ? `<span class="pb-stamp ${c}" title="${esc(PBU.help[c])}">${PBU.conf[c]}</span>` : '';
 const pbPad = n => String(n).padStart(2, '0');
 const pbLabel = i => pbKind(i) === 'time' ? `${i.year}: ${i.title}` : i.title;
 const pbAr = (s, cls) => s ? `<span class="${cls}" lang="ar" dir="rtl">${esc(s)}</span>` : '';
 const pbParas = s => String(s || '').split(/\n\n+/).filter(x => x.trim()).map(x => `<p dir="auto">${esc(x)}</p>`).join('');
 const pbFold = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
-let PBM = null;
+let PBM = null, PBU = PB_UI.en;
 function pbModel(p) {
   const byId = new Map(p.items.map(i => [i.id, i])), zone = new Map(p.zones.map(z => [z.id, z])), src = new Map(p.sources.map((s, n) => [s.id, { ...s, n: n + 1 }]));
   const adj = new Map(p.items.map(i => [i.id, new Set()]));
@@ -8948,21 +9032,21 @@ function pbModel(p) {
   const num = new Map(); p.zones.forEach(z => p.items.filter(i => i.zone === z.id).forEach((i, k) => num.set(i.id, k + 1)));
   const hay = new Map(p.items.map(i => [i.id, pbFold([i.title, i.ar, i.text, i.detail, i.quote && i.quote.ar, i.quote && i.quote.en, i.by, i.pub, i.year, i.rel, (i.steps || []).map(s => s[0]).join(' ')].join(' '))]));
   const owned = new Map(p.items.filter(i => ['book', 'edition'].includes(pbKind(i))).map(i => [i.id, pbOwned(i)]).filter(x => x[1]));
-  return { p, byId, zone, src, adj, num, hay, owned, short: i => (zone.get(i.zone) || {}).short || PB_SHORT[i.zone] || 'Card' };
+  return { p, byId, zone, src, adj, num, hay, owned, short: i => (zone.get(i.zone) || {}).short || PBU.short[i.zone] || PBU.card };
 }
 function pbFoot(M, i) {
   const s = (i.src || []).length, l = M.adj.get(i.id).size;
-  return `<span class="pb-more"><span>${s ? `<b>${s}</b> source${s > 1 ? 's' : ''}` : 'no source'}${l ? ` · <b>${l}</b> string${l > 1 ? 's' : ''}` : ''}</span><span>open →</span></span>`;
+  return `<span class="pb-more"><span>${s ? PBU.nSrc(s) : PBU.noSrc}${l ? ` · ${PBU.nStr(l)}` : ''}</span><span>${PBU.open}</span></span>`;
 }
 function pbCardHTML(M, i) {
-  const k = pbKind(i), n = pbPad(M.num.get(i.id)), own = M.owned.get(i.id) ? '<span class="pb-own">On your shelf</span>' : '';
+  const k = pbKind(i), n = pbPad(M.num.get(i.id)), own = M.owned.get(i.id) ? `<span class="pb-own">${PBU.shelf}</span>` : '';
   const kick = `<span class="pb-kick"><span>${esc(M.short(i))} ${n}</span>${pbStamp(i.conf)}</span>`;
   const base = `type="button" class="pb-card k-${k}" data-pb="${esc(i.id)}" style="--r:${pbRot(i.id)}" aria-label="${esc(pbLabel(i))}"`;
   if (k === 'idea') return `<button ${base}>${kick}<span class="pb-txt">${esc(i.text)}</span>${pbFoot(M, i)}</button>`;
   if (k === 'thread') return `<button ${base}>${kick}<span class="pb-ttl">${esc(i.title)}</span><ol class="pb-steps">${(i.steps || []).map(s => `<li><span>${esc(s[0])}</span></li>`).join('')}</ol>${pbFoot(M, i)}</button>`;
-  if (k === 'book') return `<button ${base}><span class="pb-spine"><span class="y">${esc(i.year || '')}</span><span class="v">Book ${n}</span></span><span class="pb-bk"><span class="pb-kick"><span>${esc(i.pages ? i.pages + ' pages' : 'Book')}</span>${pbStamp(i.conf)}</span>${pbAr(i.ar, 'pb-arl')}<span class="pb-ttl">${esc(i.title)}</span><span class="pb-pub">${esc(i.pub || '')}</span>${own}<span class="pb-txt">${esc(i.text)}</span>${pbFoot(M, i)}</span></button>`;
-  if (k === 'edition') return `<button ${base}><span class="pb-kick"><span>${esc(i.year || 'Edition')}</span>${pbStamp(i.conf)}</span>${pbAr(i.ar, 'pb-arl')}<span class="pb-ttl">${esc(i.title)}</span><span class="pb-by">${esc(i.by || '')}</span>${own}<span class="pb-txt">${esc(i.text)}</span>${pbFoot(M, i)}</button>`;
-  if (k === 'time') return `<button ${base}><span class="pb-kick"><span>Year</span>${pbStamp(i.conf)}</span><span class="pb-yr">${esc(i.year)}</span><span class="pb-ttl">${esc(i.title)}</span></button>`;
+  if (k === 'book') return `<button ${base}><span class="pb-spine"><span class="y">${esc(i.year || '')}</span><span class="v">${PBU.book} ${n}</span></span><span class="pb-bk"><span class="pb-kick"><span>${esc(i.pages ? PBU.pages(i.pages) : PBU.book)}</span>${pbStamp(i.conf)}</span>${pbAr(i.ar, 'pb-arl')}<span class="pb-ttl">${esc(i.title)}</span><span class="pb-pub">${esc(i.pub || '')}</span>${own}<span class="pb-txt">${esc(i.text)}</span>${pbFoot(M, i)}</span></button>`;
+  if (k === 'edition') return `<button ${base}><span class="pb-kick"><span>${esc(i.year || PBU.edition)}</span>${pbStamp(i.conf)}</span>${pbAr(i.ar, 'pb-arl')}<span class="pb-ttl">${esc(i.title)}</span><span class="pb-by">${esc(i.by || '')}</span>${own}<span class="pb-txt">${esc(i.text)}</span>${pbFoot(M, i)}</button>`;
+  if (k === 'time') return `<button ${base}><span class="pb-kick"><span>${PBU.year}</span>${pbStamp(i.conf)}</span><span class="pb-yr">${esc(i.year)}</span><span class="pb-ttl">${esc(i.title)}</span></button>`;
   if (k === 'person') return `<button ${base}>${kick}<span class="pb-ttl">${esc(i.title)}</span>${pbAr(i.ar, 'pb-arl')}${i.rel ? `<span class="pb-rel">${esc(i.rel)}</span>` : ''}<span class="pb-txt" style="margin-top:7px">${esc(i.text)}</span>${pbFoot(M, i)}</button>`;
   return `<button ${base}>${kick}<span class="pb-ttl">${esc(i.title)}</span>${pbAr(i.ar, 'pb-arl')}${i.quote && i.quote.ar ? `<span class="pb-q" lang="ar" dir="rtl">«${esc(i.quote.ar)}»</span>` : ''}<span class="pb-txt">${esc(i.text)}</span>${pbFoot(M, i)}</button>`;
 }
@@ -8971,46 +9055,47 @@ function pbZone(M, z) {
   return `<section class="pb-zone lay-${esc(z.layout)}" data-zone="${esc(z.id)}"><div class="pb-zhead"><h3 class="pb-zlab"><span class="pb-zpin"></span>${esc(z.label)}<span class="n">${list.length}</span></h3>${z.sub ? `<p class="pb-zsub">${esc(z.sub)}</p>` : ''}</div><div class="pb-cards">${list.map(i => pbCardHTML(M, i)).join('')}</div></section>`;
 }
 function pbPhotoHTML(p) {
-  return `<figure class="pb-photo" id="pb-photo"><span class="pb-clip" id="pb-pin"></span><div class="pb-lab"><span>${esc(p.case)}</span><span>SUBJECT</span></div><div class="pb-pic">${p.photo ? `<img alt="${esc(pbName(p))}" src="${esc(p.photo)}">` : PB_SIL}</div><figcaption><div class="pb-nm">${esc(p.name.en)}</div>${p.name.ar ? `<div class="pb-parn" lang="ar" dir="rtl">${esc(p.name.ar)}</div>` : ''}<div class="pb-role">${esc(p.role.en)}</div></figcaption>${p.stamp ? `<span class="pb-stamp2">${esc(p.stamp)}</span>` : ''}
-    <div class="pb-acts" data-pb-write><label tabindex="0" class="pb-padd">${p.photo ? 'Change photo' : 'Add a photo'}<input id="pb-pf" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden></label>${p.photo ? '<button type="button" data-pb-unphoto>Remove</button>' : ''}</div>${p.photo ? '' : '<div class="pb-phint">Choose or drop a picture. It is encrypted with the rest of your vault.</div>'}</figure>`;
+  return `<figure class="pb-photo" id="pb-photo"><span class="pb-clip" id="pb-pin"></span><div class="pb-lab"><span>${esc(p.case)}</span><span>${PBU.subject}</span></div><div class="pb-pic">${p.photo ? `<img alt="${esc(pbName(p))}" src="${esc(p.photo)}">` : pbSil(p)}</div><figcaption>${pbL(p) === 'ar' ? `${p.name.ar ? `<div class="pb-parn">${esc(p.name.ar)}</div>` : ''}${p.name.en ? `<div class="pb-nm" dir="ltr" lang="en">${esc(p.name.en)}</div>` : ''}` : `<div class="pb-nm">${esc(p.name.en)}</div>${p.name.ar ? `<div class="pb-parn" lang="ar" dir="rtl">${esc(p.name.ar)}</div>` : ''}`}<div class="pb-role">${esc(pbRole(p))}</div></figcaption>${p.stamp ? `<span class="pb-stamp2">${esc(p.stamp)}</span>` : ''}
+    <div class="pb-acts" data-pb-write><label tabindex="0" class="pb-padd">${p.photo ? PBU.changePhoto : PBU.addPhoto}<input id="pb-pf" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden></label>${p.photo ? `<button type="button" data-pb-unphoto>${PBU.remove}</button>` : ''}</div>${p.photo ? '' : `<div class="pb-phint">${PBU.photoHint}</div>`}</figure>`;
 }
-const pbSources = p => `<section class="pb-zone pb-srcz" data-zone="sources"><div class="pb-zhead"><h3 class="pb-zlab"><span class="pb-zpin"></span>SOURCES<span class="n">${p.sources.length}</span></h3><p class="pb-zsub">Where every card comes from</p></div>${p.method ? `<p class="pb-method">${esc(p.method)}</p>` : ''}<details><summary>Show all ${p.sources.length} sources</summary><ol class="pb-srcl">${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol></details></section>`;
+const pbSources = p => `<section class="pb-zone pb-srcz" data-zone="sources"><div class="pb-zhead"><h3 class="pb-zlab"><span class="pb-zpin"></span>${PBU.sources}<span class="n">${p.sources.length}</span></h3><p class="pb-zsub">${PBU.sourcesSub}</p></div>${p.method ? `<p class="pb-method">${esc(p.method)}</p>` : ''}<details><summary>${PBU.showAll(p.sources.length)}</summary><ol class="pb-srcl">${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol></details></section>`;
 function pbDossier(M) {
   const p = M.p, sup = i => (i.src || []).map(s => M.src.get(s)).filter(Boolean).map(s => `<a href="#" data-pb-src="${s.n}">${s.n}</a>`).join(',');
-  const facts = i => [i.by, i.pub, i.pages ? i.pages + ' pages' : '', i.year].filter(Boolean).join(' · ');
-  const quote = i => i.quote && i.quote.ar ? `<blockquote class="pb-dq"><span class="a" lang="ar" dir="rtl">«${esc(i.quote.ar)}»</span>${i.quote.en ? `<span class="e">“${esc(i.quote.en)}”</span>` : ''}</blockquote>` : '';
+  const facts = i => [i.by, i.pub, i.pages ? PBU.pages(i.pages) : '', i.year].filter(Boolean).join(' · ');
+  const quote = i => i.quote && i.quote.ar ? `<blockquote class="pb-dq"><span class="a" lang="ar" dir="rtl">«${esc(i.quote.ar)}»</span>${i.quote.en && pbL(p) !== 'ar' ? `<span class="e">“${esc(i.quote.en)}”</span>` : ''}</blockquote>` : '';
   const sec = z => {
     const list = p.items.filter(i => i.zone === z.id); if (!list.length) return '';
     const body = z.layout === 'time'
       ? `<ul class="pb-dtl">${list.map(i => `<li><b>${esc(i.year)}</b><span>${esc(i.title)} ${pbStamp(i.conf)} <sup>${sup(i)}</sup></span></li>`).join('')}</ul>`
-      : list.map(i => `<div class="pb-ditem"><div class="h"><b>${esc(i.title)}</b>${i.rel ? `<span class="p">${esc(i.rel)}</span>` : ''}${pbStamp(i.conf)}${M.owned.get(i.id) ? '<span class="pb-own">On your shelf</span>' : ''}</div>${i.ar ? `<div class="a" lang="ar" dir="rtl">${esc(i.ar)}</div>` : ''}${facts(i) ? `<div class="p">${esc(facts(i))}</div>` : ''}${quote(i)}${i.steps ? `<ol class="pb-steps">${i.steps.map(s => `<li><span>${esc(s[0])}</span></li>`).join('')}</ol>` : ''}${['idea', 'thread'].includes(pbKind(i)) ? `<p><b>${esc(i.text)}</b></p>` + pbParas(i.detail) : i.detail ? pbParas(i.detail) : `<p>${esc(i.text)}</p>`}${sup(i) ? `<p class="p">Sources <sup>${sup(i)}</sup></p>` : ''}</div>`).join('');
+      : list.map(i => `<div class="pb-ditem"><div class="h"><b>${esc(i.title)}</b>${i.rel ? `<span class="p">${esc(i.rel)}</span>` : ''}${pbStamp(i.conf)}${M.owned.get(i.id) ? `<span class="pb-own">${PBU.shelf}</span>` : ''}</div>${i.ar ? `<div class="a" lang="ar" dir="rtl">${esc(i.ar)}</div>` : ''}${facts(i) ? `<div class="p">${esc(facts(i))}</div>` : ''}${quote(i)}${i.steps ? `<ol class="pb-steps">${i.steps.map(s => `<li><span>${esc(s[0])}</span></li>`).join('')}</ol>` : ''}${['idea', 'thread'].includes(pbKind(i)) ? `<p><b>${esc(i.text)}</b></p>` + pbParas(i.detail) : i.detail ? pbParas(i.detail) : `<p>${esc(i.text)}</p>`}${sup(i) ? `<p class="p">${PBU.srcLine} <sup>${sup(i)}</sup></p>` : ''}</div>`).join('');
     return `<h3 class="pb-dh">${esc(z.label)}</h3>${z.sub ? `<p class="zs">${esc(z.sub)}</p>` : ''}${body}`;
   };
   const order = PB_ORDER.map(id => M.zone.get(id)).filter(Boolean).concat(p.zones.filter(z => !PB_ORDER.includes(z.id)));
-  return `<div class="pb-dhead"><div class="m">MIND.F1LES · Investigate · person dossier · case ${esc(p.case)} · ${esc(fmtDate(p.opened))}</div><h2 class="pb-dname">${esc(pbName(p))}</h2>${p.name.ar && p.name.en ? `<div class="pb-darn" lang="ar" dir="rtl">${esc(p.name.ar)}</div>` : ''}<div class="m">${esc(p.role.en)}</div><p class="lead1">${esc(p.summary)}</p></div>
+  return `<div class="pb-dhead"><div class="m">${esc(PBU.dhead(p.case, pbDate(p, p.opened)))}</div><h2 class="pb-dname">${esc(pbName(p))}</h2>${pbOther(p) ? (pbL(p) === 'ar' ? `<div class="pb-dlat" dir="ltr" lang="en">${esc(pbOther(p))}</div>` : `<div class="pb-darn" lang="ar" dir="rtl">${esc(pbOther(p))}</div>`) : ''}<div class="m">${esc(pbRole(p))}</div><p class="lead1">${esc(p.summary)}</p></div>
     ${order.map(sec).join('')}
-    <h3 class="pb-dh">SOURCES</h3>${p.method ? `<p class="pb-method">${esc(p.method)}</p>` : ''}<ol class="pb-dsrcs">${p.sources.map((s, n) => `<li id="pb-ds-${n + 1}"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol>`;
+    <h3 class="pb-dh">${PBU.sources}</h3>${p.method ? `<p class="pb-method">${esc(p.method)}</p>` : ''}<ol class="pb-dsrcs">${p.sources.map((s, n) => `<li id="pb-ds-${n + 1}"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol>`;
 }
 function renderPerson() {
   const p = pbGet(S.pb.id);
   if (!p) { pages.person.innerHTML = ''; return later(() => showView('people')); }
-  const M = PBM = pbModel(p), v = S.pb.view === 'dossier' ? 'dossier' : 'board';
+  PBU = pbU(p);
+  const M = PBM = pbModel(p), v = S.pb.view === 'dossier' ? 'dossier' : 'board', U = PBU, ar = pbL(p) === 'ar';
   const cols = { left: [], center: [pbPhotoHTML(p)], right: [] }, wide = [], half = [];
   p.zones.forEach(z => { const h = pbZone(M, z); if (cols[z.col]) cols[z.col].push(h); else if (z.col === 'half') half.push(h); else wide.push(h); });
-  pages.person.innerHTML = `<div class="pb">
-    <div class="pb-bar"><button type="button" class="pb-back" data-pb-back>← People</button><span class="pb-crumbs">PERSON BOARD<i>/</i><b>CASE ${esc(p.case)}</b></span>
-      <div class="pb-tools"><div class="pb-find"><input id="pb-q" type="search" placeholder="Find on the board" autocomplete="off" spellcheck="false" aria-label="Find on the board" dir="auto"><span id="pb-qn" aria-live="polite"></span></div>
-      <div class="pb-seg" role="group" aria-label="View"><button type="button" data-pb-view="board" aria-pressed="${v === 'board'}">BOARD</button><button type="button" data-pb-view="dossier" aria-pressed="${v === 'dossier'}">DOSSIER</button></div></div></div>
+  pages.person.innerHTML = `<div class="pb${ar ? ' pb-rtl' : ''}" lang="${pbL(p)}" dir="${ar ? 'rtl' : 'ltr'}">
+    <div class="pb-bar"><button type="button" class="pb-back" data-pb-back>${U.back}</button><span class="pb-crumbs">${U.crumb}<i>/</i><b>${U.caseW} ${esc(p.case)}</b></span>
+      <div class="pb-tools"><div class="pb-find"><input id="pb-q" type="search" placeholder="${U.find}" autocomplete="off" spellcheck="false" aria-label="${U.find}" dir="auto"><span id="pb-qn" aria-live="polite"></span></div>
+      <div class="pb-seg" role="group" aria-label="${U.view}"><button type="button" data-pb-view="board" aria-pressed="${v === 'board'}">${U.board}</button><button type="button" data-pb-view="dossier" aria-pressed="${v === 'dossier'}">${U.dossier}</button></div></div></div>
     <section class="pb-subject" id="pb-subject"${v === 'board' ? '' : ' hidden'}>
-      <div><span class="pb-meta">Case <b>${esc(p.case)}</b> · person board · opened ${esc(fmtDate(p.opened))}${p.updated ? ` · updated ${esc(fmtDate(p.updated))}` : ''}</span><h2 class="pb-h1">${esc(pbName(p))}</h2>${p.name.ar && p.name.en ? `<div class="pb-arn" lang="ar" dir="rtl">${esc(p.name.ar)}</div>` : ''}<span class="pb-meta">${esc(p.role.en)}${p.role.ar ? ` · <span lang="ar" dir="rtl">${esc(p.role.ar)}</span>` : ''}</span>
-        <div class="pb-do"><button type="button" class="btn" data-pb-notes>What your notes say</button><button type="button" class="btn" data-pb-file>Download the file</button><button type="button" class="btn" data-pb-del>Delete the board</button></div></div>
-      <div><p class="pb-sum">${esc(p.summary)}</p><div class="pb-legend">${Object.keys(PB_CONF).map(c => `<span class="l">${pbStamp(c)} ${esc(PB_HELP[c])}</span>`).join('')}</div></div></section>
+      <div><span class="pb-meta">${U.meta(esc(p.case), esc(pbDate(p, p.opened)), p.updated ? esc(pbDate(p, p.updated)) : '')}</span><h2 class="pb-h1">${esc(pbName(p))}</h2>${pbOther(p) ? (ar ? `<div class="pb-lat" dir="ltr" lang="en">${esc(pbOther(p))}</div>` : `<div class="pb-arn" lang="ar" dir="rtl">${esc(pbOther(p))}</div>`) : ''}<span class="pb-meta">${ar ? esc(pbRole(p)) : `${esc(p.role.en)}${p.role.ar ? ` · <span lang="ar" dir="rtl">${esc(p.role.ar)}</span>` : ''}`}</span>
+        <div class="pb-do"><button type="button" class="btn" data-pb-notes>${U.notes}</button><button type="button" class="btn" data-pb-file>${U.file}</button><button type="button" class="btn" data-pb-del>${U.del}</button></div></div>
+      <div><p class="pb-sum">${esc(p.summary)}</p><div class="pb-legend">${Object.keys(PB_CONF).map(c => `<span class="l">${pbStamp(c)} ${esc(U.help[c])}</span>`).join('')}</div></div></section>
     <div class="pb-board" id="pb-board"${v === 'board' ? '' : ' hidden'}><svg class="pb-strings" id="pb-strings" aria-hidden="true"></svg>
       <div class="pb-cols">${['left', 'center', 'right'].map(c => `<div class="pb-col ${c}">${cols[c].join('')}</div>`).join('')}</div>
       <div class="pb-wide">${wide.join('')}${half.length ? `<div class="pb-half">${half.join('')}</div>` : ''}${pbSources(p)}</div>
       <svg class="pb-rels" id="pb-rels" aria-hidden="true"></svg></div>
     <article class="pb-dossier" id="pb-dossier"${v === 'dossier' ? '' : ' hidden'}>${pbDossier(M)}</article>
-    <aside class="pb-drawer" id="pb-drawer" hidden aria-label="Card details"><button type="button" class="pb-x" data-pb-close aria-label="Close">×</button><div id="pb-dbody"></div></aside></div>`;
+    <aside class="pb-drawer" id="pb-drawer" hidden aria-label="${U.details}"><button type="button" class="pb-x" data-pb-close aria-label="${U.close}">×</button><div id="pb-dbody"></div></aside></div>`;
   pbWatch(); pbRedraw();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(pbRedraw);
 }
@@ -9059,15 +9144,15 @@ function pbOpen(id, scroll) {
   S.pb.active = id; S.pb.hover = null;
   const z = M.zone.get(i.zone) || {}, k = pbKind(i), links = [...M.adj.get(id)], own = M.owned.get(id);
   const chip = x => { const o = M.byId.get(x); return o ? `<button type="button" class="pb-chip" data-pb-go="${esc(o.id)}"><i>${esc(M.short(o))}</i>${esc(short(pbLabel(o), 70))}</button>` : ''; };
-  const facts = [i.by, i.pub, i.pages ? i.pages + ' pages' : '', k !== 'time' && i.year ? i.year : ''].filter(Boolean).join(' · ');
+  const facts = [i.by, i.pub, i.pages ? PBU.pages(i.pages) : '', k !== 'time' && i.year ? i.year : ''].filter(Boolean).join(' · ');
   $('#pb-dbody').innerHTML = `<div class="pb-dk"><span>${esc(z.label || '')} · ${esc(M.short(i))} ${pbPad(M.num.get(id))}</span>${pbStamp(i.conf)}${i.rel ? `<span>${esc(i.rel)}</span>` : ''}</div>
     <div class="pb-dt">${esc(k === 'time' ? i.year + ': ' + i.title : i.title)}</div>${i.ar ? `<div class="pb-darl" lang="ar" dir="rtl">${esc(i.ar)}</div>` : ''}${facts ? `<div class="pb-dpub">${esc(facts)}</div>` : ''}
-    ${own ? `<div class="pb-downed"><span>On your shelf: <bdi>${esc(short(own.title, 80))}</bdi></span><button type="button" class="btn" data-pb-book="${esc(own.id)}">Open the book</button></div>` : ''}
-    ${i.quote && i.quote.ar ? `<blockquote class="pb-dq"><span class="a" lang="ar" dir="rtl">«${esc(i.quote.ar)}»</span>${i.quote.en ? `<span class="e">“${esc(i.quote.en)}”</span>` : ''}</blockquote>` : ''}
+    ${own ? `<div class="pb-downed"><span>${PBU.onShelf}<bdi>${esc(short(own.title, 80))}</bdi></span><button type="button" class="btn" data-pb-book="${esc(own.id)}">${PBU.openBook}</button></div>` : ''}
+    ${i.quote && i.quote.ar ? `<blockquote class="pb-dq"><span class="a" lang="ar" dir="rtl">«${esc(i.quote.ar)}»</span>${i.quote.en && PBU !== PB_UI.ar ? `<span class="e">“${esc(i.quote.en)}”</span>` : ''}</blockquote>` : ''}
     <div class="pb-dd">${i.text && k !== 'time' ? `<p><b>${esc(i.text)}</b></p>` : ''}${pbParas(i.detail)}</div>
-    ${i.steps ? `<div class="pb-dsec">The steps</div><ol class="pb-dsteps">${i.steps.map((s, n) => `<li><b>${n + 1}. ${esc(s[0])}</b><div class="pb-chips">${s[1].map(chip).join('')}</div></li>`).join('')}</ol>` : ''}
-    <div class="pb-dsec">Strings on the board · ${links.length}</div>${links.length ? `<div class="pb-chips">${links.map(chip).join('')}</div>` : '<p class="pb-dnone">Not tied to another card.</p>'}
-    <div class="pb-dsec">Sources · ${(i.src || []).length}</div>${(i.src || []).length ? `<ol class="pb-dsrc">${i.src.map(s => M.src.get(s)).filter(Boolean).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol>` : `<p class="pb-dnone">${i.conf === 'reading' ? 'An interpretation of the cards it links to.' : 'Nothing found yet.'}</p>`}`;
+    ${i.steps ? `<div class="pb-dsec">${PBU.steps}</div><ol class="pb-dsteps">${i.steps.map((s, n) => `<li><b>${n + 1}. ${esc(s[0])}</b><div class="pb-chips">${s[1].map(chip).join('')}</div></li>`).join('')}</ol>` : ''}
+    <div class="pb-dsec">${PBU.strings(links.length)}</div>${links.length ? `<div class="pb-chips">${links.map(chip).join('')}</div>` : `<p class="pb-dnone">${PBU.notTied}</p>`}
+    <div class="pb-dsec">${PBU.srcs((i.src || []).length)}</div>${(i.src || []).length ? `<ol class="pb-dsrc">${i.src.map(s => M.src.get(s)).filter(Boolean).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ol>` : `<p class="pb-dnone">${i.conf === 'reading' ? PBU.readingNote : PBU.none}</p>`}`;
   const d = $('#pb-drawer'); d.hidden = false; d.scrollTop = 0;
   pbMark();
   const c = pbCard(id);
@@ -9091,7 +9176,7 @@ function pbSearch(text) {
   const words = pbFold(text.trim()).split(/\s+/).filter(Boolean); let n = 0;
   if (words.length && S.pb.view !== 'board') pbSetView('board');
   $$('#pb-board .pb-card').forEach(c => { const ok = !words.length || words.every(w => (PBM.hay.get(c.dataset.pb) || '').includes(w)); if (ok && words.length) n++; c.classList.toggle('hit', !!words.length && ok); c.classList.toggle('dim', !!words.length && !ok); });
-  $('#pb-qn').textContent = words.length ? `${n} FOUND` : '';
+  $('#pb-qn').textContent = words.length ? PBU.found(n) : '';
 }
 
 /* ---------- photo, your notes, the file, deleting ---------- */
@@ -9127,7 +9212,7 @@ function pbDownload() {
 }
 function pbDelete(btn) {
   const p = pbGet(S.pb.id); if (!p) return;
-  if (!S.pb.del) { S.pb.del = true; btn.textContent = 'CLICK AGAIN TO DELETE'; return; }
+  if (!S.pb.del) { S.pb.del = true; btn.textContent = PBU.delAgain; return; }
   P.people = pbList().filter(x => x !== p); S.pb.del = false; S.pb.id = null; changed();
   say(`Deleted the board for ${pbName(p)}.`); showView('people');
 }
@@ -9135,7 +9220,7 @@ function pbDelete(btn) {
 /* ---------- clicks, keys and drops on the board ---------- */
 pages.person.addEventListener('click', e => {
   const t = e.target, del = t.closest('[data-pb-del]');
-  if (!del && S.pb.del) { S.pb.del = false; const d = $('[data-pb-del]', pages.person); if (d) d.textContent = 'Delete the board'; }
+  if (!del && S.pb.del) { S.pb.del = false; const d = $('[data-pb-del]', pages.person); if (d) d.textContent = PBU.del; }
   if (del) return pbDelete(del);
   if (t.closest('[data-pb-back]')) return showView('people');
   const v = t.closest('[data-pb-view]'); if (v) return pbSetView(v.dataset.pbView);
