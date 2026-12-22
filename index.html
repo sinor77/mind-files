@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-7+RarL1jJxa1kqowMF3H4SqUQOw0dyAeSXIqdgiS6S4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8glLv2FBs1lyLE/kVOtsSw8OQswQzHr5IfwVj864ZTk=' 'sha256-Cg+/XqYvAH5+3gLW91tOsULuissxDNlX7VZq8zBMC8w=' 'sha256-hzTorgoR3rv4JClivZXBABgyY07GILHf2EKvcNA2twA=' 'sha256-7BlQr1T7vPyNqy8xXq9JmNwayIGl/HiP8DjU1UXYQek=' 'sha256-dKoXS9qQoB3mVr4H1T6YptdjJpPvUhVUzDBaCga/1hk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://en.wikipedia.org https://ar.wikipedia.org https://upload.wikimedia.org https://archive.org https://*.archive.org; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -217,22 +217,23 @@
 #person .pb-dsrcs li.on{background:rgba(232,255,0,.45)}
 #person .pb-dsrcs a{color:var(--ink);overflow-wrap:anywhere}
 #person .pb-dossier .pb-method{color:var(--ink2);margin-top:10px}
-/* the shelf of person boards on the Investigate page */
-#investigate .pbshelf{margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid var(--rule)}
-#investigate .pbshelf-h{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:18px}
-#investigate .pbshelf-h .cardh{flex:0 1 auto;margin:0}
-#investigate .pbshelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px;margin:0 0 16px}
-#investigate .pbtile{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--paper);color:var(--ink);padding:12px;border:0;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(-.6deg);cursor:pointer;font:inherit;transition:transform .18s ease}
-#investigate .pbtile:nth-child(2n){transform:rotate(.7deg)}
-#investigate .pbtile:hover,#investigate .pbtile:focus-visible{transform:translateY(-2px);outline:2px solid var(--signal);outline-offset:3px}
-#investigate .pbtile:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8b,var(--red) 55%,#5e0615);box-shadow:0 2px 3px rgba(0,0,0,.55)}
-#investigate .pbtile-pic{display:block;aspect-ratio:35/45;background:#2a2926;overflow:hidden}
-#investigate .pbtile-pic img,#investigate .pbtile-pic svg{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)}
-#investigate .pbtile-b{display:flex;flex-direction:column;gap:3px;min-width:0}
-#investigate .pbtile .tiny{color:var(--ink2);font-size:9px}
-#investigate .pbtile b{font-size:16px;line-height:1.2;font-weight:600;margin-top:4px}
-#investigate .pbtile-ar{font-family:"Amiri","Traditional Arabic",serif;font-size:19px;line-height:1.45;text-align:right;direction:rtl}
-#investigate .pbtile-role{font-size:12px;color:var(--ink2);line-height:1.35}
+/* Detective → People: the shelf of person boards */
+#people .pbshelf{margin:0 0 30px}
+#people .pbshelf .empty-state{max-width:78ch;margin:0 0 16px}
+#people .pbshelf-h{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:18px}
+#people .pbshelf-h .cardh{flex:0 1 auto;margin:0}
+#people .pbshelf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px;margin:0 0 16px}
+#people .pbtile{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--paper);color:var(--ink);padding:12px;border:0;border-radius:2px;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:rotate(-.6deg);cursor:pointer;font:inherit;transition:transform .18s ease}
+#people .pbtile:nth-child(2n){transform:rotate(.7deg)}
+#people .pbtile:hover,#people .pbtile:focus-visible{transform:translateY(-2px);outline:2px solid var(--signal);outline-offset:3px}
+#people .pbtile:before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8b,var(--red) 55%,#5e0615);box-shadow:0 2px 3px rgba(0,0,0,.55)}
+#people .pbtile-pic{display:block;aspect-ratio:35/45;background:#2a2926;overflow:hidden}
+#people .pbtile-pic img,#people .pbtile-pic svg{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.1)}
+#people .pbtile-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+#people .pbtile .tiny{color:var(--ink2);font-size:9px}
+#people .pbtile b{font-size:16px;line-height:1.2;font-weight:600;margin-top:4px}
+#people .pbtile-ar{font-family:"Amiri","Traditional Arabic",serif;font-size:19px;line-height:1.45;text-align:right;direction:rtl}
+#people .pbtile-role{font-size:12px;color:var(--ink2);line-height:1.35}
 /* tablet: the centre column goes on top */
 @media (max-width:1199px){
   #person .pb-subject{grid-template-columns:minmax(0,1fr);align-items:start;gap:18px}
@@ -266,7 +267,7 @@
   #person .pb-dossier{margin:12px 0 40px;padding:28px 20px 40px}
   #person .pb-dname{font-size:28px}
   #person .pb-srcl{columns:1;padding-left:24px}
-  #investigate .pbshelf-row{grid-template-columns:minmax(0,1fr)}
+  #people .pbshelf-row{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 <style>/* Layout: one full-bleed network canvas; filter rail left, dossier right, layout strip bottom. Pages slide over the map. Single dark world by design; files open as paper. */
@@ -2129,6 +2130,7 @@ html.doshide #doshide{padding:0 12px;color:var(--fg)}
   <section id="ask" class="page" hidden aria-label="Ask your notes"></section>
   <section id="organize" class="page" hidden aria-label="Organize"></section>
   <section id="investigate" class="page" hidden aria-label="Investigate"></section>
+  <section id="people" class="page" hidden aria-label="People"></section>
   <section id="person" class="page" hidden aria-label="Person board"></section>
   <section id="editor" class="page" hidden aria-label="Note editor"></section>
   <section id="design" class="page" hidden aria-label="Design"></section>
@@ -2161,7 +2163,7 @@ html.doshide #doshide{padding:0 12px;color:var(--fg)}
       <label class="restore" for="lock-file">Restore from a backup file…</label><input id="lock-file" type="file" accept=".mfvault,.json,application/json" hidden>
       <ul class="facts"><li>Works offline. Makes no connections to the internet.</li><li>Your private data is AES-256 encrypted with your passphrase.</li><li>Nothing leaves this laptop, and nobody else holds a key.</li></ul>
       <p class="tiny" id="lock-where"></p>
-      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-22 20:59 UTC</p>
+      <p class="tiny lockver" id="app-version">APP VERSION 2026-12-22 21:16 UTC</p>
     </div>
   </section>
 </div>
@@ -3107,7 +3109,7 @@ results.addEventListener('click', e => { const b = e.target.closest('[data-i]');
 document.addEventListener('click', e => { if (!e.target.closest('.searchwrap')) closeResults(); });
 
 /* ---------- pages: index, files, about ---------- */
-const pages = { index: $('#index'), library: $('#library'), quotes: $('#quotes'), book: $('#book'), roadmaps: $('#roadmaps'), roadmap: $('#roadmap'), review: $('#review'), search: $('#search'), detective: $('#detective'), stats: $('#stats'), settings: $('#settings'), brief: $('#brief'), ask: $('#ask'), organize: $('#organize'), investigate: $('#investigate'), person: $('#person'), files: $('#filelist'), editor: $('#editor'), design: $('#design'), cpage: $('#cpage'), templates: $('#templates'), universe: $('#universe') };
+const pages = { index: $('#index'), library: $('#library'), quotes: $('#quotes'), book: $('#book'), roadmaps: $('#roadmaps'), roadmap: $('#roadmap'), review: $('#review'), search: $('#search'), detective: $('#detective'), stats: $('#stats'), settings: $('#settings'), brief: $('#brief'), ask: $('#ask'), organize: $('#organize'), investigate: $('#investigate'), people: $('#people'), person: $('#person'), files: $('#filelist'), editor: $('#editor'), design: $('#design'), cpage: $('#cpage'), templates: $('#templates'), universe: $('#universe') };
 const PUBLIC_VIEWS = ['map', 'index', 'stats', 'files'];
 // your notes only: books, quotes, roadmaps and projects are on the map too, but not in these lists
 const vnodes = () => nodes.filter(n => !n.private);
@@ -3123,7 +3125,7 @@ function showView(v, { keepHash = false } = {}) {
   renderNav(v);
   if (v === 'map' && P) { if (spaceDirty) refreshSpace(); else renderDossier(); }
   app.dataset.screen = v;
-  ({ index: renderIndex, library: renderLibrary, quotes: renderQuotes, book: renderBook, roadmaps: renderRoadmaps, roadmap: renderRoadmap, review: renderReview, search: renderSearch, web: renderWeb, detective: renderDetective, habits: renderHabits, progress: renderProgress, stats: renderStats, settings: renderSettings, brief: renderBrief, ask: renderAsk, organize: renderOrganize, investigate: renderInvestigate, person: renderPerson, files: renderFileList, editor: renderEditor, design: renderDesign, cpage: renderCPage, templates: renderTemplates , universe: renderUniverse})[v]?.();
+  ({ index: renderIndex, library: renderLibrary, quotes: renderQuotes, book: renderBook, roadmaps: renderRoadmaps, roadmap: renderRoadmap, review: renderReview, search: renderSearch, web: renderWeb, detective: renderDetective, habits: renderHabits, progress: renderProgress, stats: renderStats, settings: renderSettings, brief: renderBrief, ask: renderAsk, organize: renderOrganize, investigate: renderInvestigate, people: renderPeople, person: renderPerson, files: renderFileList, editor: renderEditor, design: renderDesign, cpage: renderCPage, templates: renderTemplates , universe: renderUniverse})[v]?.();
   if (v !== 'map') { pages[v].scrollTop = 0; app.classList.remove('railopen'); setHash('#' + (v === 'cpage' ? 'page.' + S.cp : v === 'book' ? 'book.' + S.book : v === 'roadmap' ? 'roadmap.' + S.rm : v === 'person' ? 'person.' + S.pb.id : v)); }
   else if (!keepHash) setHash(S.focus ? '#' + S.focus.slug : S.file ? '#file.' + S.file.slug : '');
 }
@@ -3829,12 +3831,12 @@ const SECTIONS = [
   { key: 'library', label: 'Library', views: [['library', 'Shelf'], ['web', 'Wikipedia & Archive'], ['quotes', 'Quotes & notes']] },
   { key: 'roadmaps', label: 'Roadmaps', views: [['roadmaps', 'All roadmaps'], ['review', 'Flashcards']] },
   { key: 'research', label: 'Research', views: [['search', 'Search'], ['ask', 'Ask'], ['organize', 'Organize'], ['investigate', 'Investigate'], ['brief', 'Brief']] },
-  { key: 'detective', label: 'Detective', views: [['detective', 'Boards']] },
+  { key: 'detective', label: 'Detective', views: [['detective', 'Boards'], ['people', 'People']] },
   { key: 'personal', label: 'Personal', views: [['habits', 'Today'], ['progress', 'Progress']] },
   { key: 'settings', label: 'Settings', views: [['settings', 'Settings']] }
 ];
 const EDIT_VIEWS = [['design', 'Design'], ['templates', 'Templates']];
-const secOf = v => v === 'book' ? 'library' : v === 'roadmap' ? 'roadmaps' : v === 'person' ? 'research' : ['editor', 'design', 'templates'].includes(v) ? 'edit' : v === 'cpage' ? 'page' : (SECTIONS.find(s => s.views.some(x => x[0] === v)) || SECTIONS[0]).key;
+const secOf = v => v === 'book' ? 'library' : v === 'roadmap' ? 'roadmaps' : v === 'person' ? 'detective' : ['editor', 'design', 'templates'].includes(v) ? 'edit' : v === 'cpage' ? 'page' : (SECTIONS.find(s => s.views.some(x => x[0] === v)) || SECTIONS[0]).key;
 // one line under each page title: what the page is for
 const PURPOSE = {
   index: 'Every note you have written. Sort or filter the table, then click a note to see it in the Space.',
@@ -3851,7 +3853,8 @@ const PURPOSE = {
   brief: 'Your day on one page: a quote from the sources you chose, where you are in your roadmaps, flashcards, this week’s notes and the questions still open.',
   ask: 'Ask in English or Arabic: the Analyst finds the passages in your notes, quotes and roadmaps that answer, and shows where each one comes from.',
   organize: 'Suggestions to tidy your notes: links between related notes, folders, tags and summaries. Nothing changes until you accept.',
-  investigate: 'Person boards: one person’s ideas, books, positions and life pinned around their photo, researched on the web. And case files on any subject from your own notes: the evidence, the people, groups and events around it, the timeline, contradictions and open leads.',
+  investigate: 'A case file on one subject: the evidence, the people, groups and events around it, the timeline, contradictions and open leads.',
+  people: 'One board per person: who they are, how they think, what they value, the books they wrote and the big idea behind them, their positions, a timeline and the people around them, pinned around their photo, with every source. Claude researches them on the web; you add the file here.',
   habits: 'Your habits as a check list for the day, with your own notes on each one, and a box for the day’s extra tasks.',
   progress: 'How your month is going. Along the bottom: the days. Up the side: the share of your habits you did, with the 7-day trend, then a chart for each habit.',
   templates: 'Starting points for new notes, pages and detective boards.',
@@ -3865,7 +3868,7 @@ function renderNav(v) {
   $$('nav.top [data-sec]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sec === sec));
   $$('nav.top [data-page]').forEach(b => b.setAttribute('aria-pressed', v === 'cpage' && b.dataset.page === S.cp));
   const views = s ? s.views : sec === 'edit' ? EDIT_VIEWS : [];
-  const here = v === 'book' ? 'library' : v === 'roadmap' ? 'roadmaps' : v === 'person' ? 'investigate' : v;
+  const here = v === 'book' ? 'library' : v === 'roadmap' ? 'roadmaps' : v === 'person' ? 'people' : v;
   const crumb = v === 'book' && S.book && P ? (P.library.find(b => b.id === S.book) || {}).title : v === 'roadmap' && S.rm && P ? ((P.roadmaps || []).find(r => r.id === S.rm) || {}).title : v === 'person' && P ? (p => p ? pbName(p) : '')(pbGet(S.pb.id)) : '';
   $('nav.sub').innerHTML = views.map(([k, l]) => `<button data-view="${k}" aria-pressed="${k === here}">${esc(l)}</button>`).join('') + (crumb ? `<span class="crumb">› ${esc(short(crumb, 48))}</span>` : '') + (sec === 'page' ? `<span class="crumb">Your page</span>` : '');
   fitTop();
@@ -8736,8 +8739,7 @@ const docBtn = d => d.n ? noteBtn(d.n) : `<button class="plink" ${anOpen(d)}><bd
 function renderInvestigate() {
   const r = S.an.subj ? anSubject(S.an.subj) : null, pbHit = r ? pbFind([r.raw, r.subjNote && r.subjNote.title, ...((r.subjNote && r.subjNote.aliases) || [])]) : null;
   const top = vnodes().filter(n => AN_KIND(n)).sort((a, b) => b.deg - a.deg).slice(0, 10), tags = (allTags || []).slice(0, 8);
-  pages.investigate.innerHTML = `<div class="wrap">${pageHead('Investigate', 'PERSON BOARDS · CASE FILES FROM YOUR NOTES')}
-    ${pbShelf()}
+  pages.investigate.innerHTML = `<div class="wrap">${pageHead('Investigate', 'ONE SUBJECT · EVERYTHING YOUR NOTES SAY ABOUT IT')}
     <form id="an-inv" class="addbar" autocomplete="off"><h3 class="cardh">Open a case file</h3>
       <div class="field grow"><label for="an-subj">A person, a place, an event, a #tag or any word</label><input id="an-subj" list="dl-notes" value="${esc(S.an.subj)}" placeholder="Thomas Schelling · #trust · الإمام مالك" dir="auto"></div>
       <div class="field"><button class="btn go" type="submit">Investigate</button></div>
@@ -8916,13 +8918,17 @@ function pbOwned(i) {
   return keys.length ? P.library.find(b => { const t = arNorm(b.title); return keys.some(k => t.includes(k)); }) || null : null;
 }
 
-/* ---------- the shelf on the Investigate page ---------- */
+/* ---------- Detective → People: the shelf of person boards ---------- */
 function pbShelf() {
   const ps = pbList();
-  return `<section class="pbshelf"><div class="pbshelf-h"><h3 class="cardh">Person boards <span class="tiny">${ps.length}</span></h3>
-    <label class="btn" for="pb-import" tabindex="0" data-pb-write>Add a person board file…</label><input id="pb-import" type="file" accept=".json,application/json" hidden></div>
-    ${ps.length ? `<div class="pbshelf-row">${ps.map(p => `<button class="pbtile" data-pb-open="${esc(p.id)}"><span class="pbtile-pic">${p.photo ? `<img alt="" src="${esc(p.photo)}">` : PB_SIL}</span><span class="pbtile-b"><span class="tiny">CASE ${esc(p.case)} · ${p.items.length} CARDS · ${p.sources.length} SOURCES</span><b>${esc(pbName(p))}</b>${p.name.ar && p.name.en ? `<span class="pbtile-ar" lang="ar" dir="rtl">${esc(p.name.ar)}</span>` : ''}<span class="pbtile-role">${esc(p.role.en)}</span></span></button>`).join('')}</div>` : ''}
-    <p class="hint">${ps.length ? 'Open a board to see the person’s ideas, books, positions and timeline around their photo.' : 'A board on one person: who they are, how they think, what they value, the books they wrote and the overall idea of them, their positions, a timeline and the people around them, all pinned around their photo, with the sources.'} To make one, name the person and their role to Claude in a chat: Claude researches them on the web and sends back one file to add here. Nothing from your notes is used, and the board is encrypted with the rest of your vault.</p></section>`;
+  return `<section class="pbshelf"><div class="pbshelf-h"><span class="tiny">${ps.length ? plural(ps.length, 'board').toUpperCase() : 'NO BOARDS YET'}</span>
+    <label class="btn go" for="pb-import" tabindex="0" data-pb-write>Add a person board file…</label><input id="pb-import" type="file" accept=".json,application/json" hidden></div>
+    ${ps.length ? `<div class="pbshelf-row">${ps.map(p => `<button class="pbtile" data-pb-open="${esc(p.id)}"><span class="pbtile-pic">${p.photo ? `<img alt="" src="${esc(p.photo)}">` : PB_SIL}</span><span class="pbtile-b"><span class="tiny">CASE ${esc(p.case)} · ${p.items.length} CARDS · ${p.sources.length} SOURCES</span><b>${esc(pbName(p))}</b>${p.name.ar && p.name.en ? `<span class="pbtile-ar" lang="ar" dir="rtl">${esc(p.name.ar)}</span>` : ''}<span class="pbtile-role">${esc(p.role.en)}</span></span></button>`).join('')}</div>`
+      : '<p class="empty-state">No person boards yet. When Claude sends you a person board file (its name ends in <code>.person.json</code>), save it on this device, then press <b>Add a person board file…</b> and choose it. The board opens straight away.</p>'}
+    <p class="hint">To make a board, name a person and their role to Claude in a chat: Claude researches them on the web and sends back one file to add here. Nothing from your notes is used, and the board is encrypted with the rest of your vault, like your detective boards.</p></section>`;
+}
+function renderPeople() {
+  pages.people.innerHTML = `<div class="wrap">${pageHead('People', `${plural(pbList().length, 'person board').toUpperCase()} · ENCRYPTED IN YOUR VAULT`)}${pbShelf()}</div>`;
 }
 
 /* ---------- the board ---------- */
@@ -8987,12 +8993,12 @@ function pbDossier(M) {
 }
 function renderPerson() {
   const p = pbGet(S.pb.id);
-  if (!p) { pages.person.innerHTML = ''; return later(() => showView('investigate')); }
+  if (!p) { pages.person.innerHTML = ''; return later(() => showView('people')); }
   const M = PBM = pbModel(p), v = S.pb.view === 'dossier' ? 'dossier' : 'board';
   const cols = { left: [], center: [pbPhotoHTML(p)], right: [] }, wide = [], half = [];
   p.zones.forEach(z => { const h = pbZone(M, z); if (cols[z.col]) cols[z.col].push(h); else if (z.col === 'half') half.push(h); else wide.push(h); });
   pages.person.innerHTML = `<div class="pb">
-    <div class="pb-bar"><button type="button" class="pb-back" data-pb-back>← Investigate</button><span class="pb-crumbs">PERSON BOARD<i>/</i><b>CASE ${esc(p.case)}</b></span>
+    <div class="pb-bar"><button type="button" class="pb-back" data-pb-back>← People</button><span class="pb-crumbs">PERSON BOARD<i>/</i><b>CASE ${esc(p.case)}</b></span>
       <div class="pb-tools"><div class="pb-find"><input id="pb-q" type="search" placeholder="Find on the board" autocomplete="off" spellcheck="false" aria-label="Find on the board" dir="auto"><span id="pb-qn" aria-live="polite"></span></div>
       <div class="pb-seg" role="group" aria-label="View"><button type="button" data-pb-view="board" aria-pressed="${v === 'board'}">BOARD</button><button type="button" data-pb-view="dossier" aria-pressed="${v === 'dossier'}">DOSSIER</button></div></div></div>
     <section class="pb-subject" id="pb-subject"${v === 'board' ? '' : ' hidden'}>
@@ -9123,7 +9129,7 @@ function pbDelete(btn) {
   const p = pbGet(S.pb.id); if (!p) return;
   if (!S.pb.del) { S.pb.del = true; btn.textContent = 'CLICK AGAIN TO DELETE'; return; }
   P.people = pbList().filter(x => x !== p); S.pb.del = false; S.pb.id = null; changed();
-  say(`Deleted the board for ${pbName(p)}.`); showView('investigate');
+  say(`Deleted the board for ${pbName(p)}.`); showView('people');
 }
 
 /* ---------- clicks, keys and drops on the board ---------- */
@@ -9131,7 +9137,7 @@ pages.person.addEventListener('click', e => {
   const t = e.target, del = t.closest('[data-pb-del]');
   if (!del && S.pb.del) { S.pb.del = false; const d = $('[data-pb-del]', pages.person); if (d) d.textContent = 'Delete the board'; }
   if (del) return pbDelete(del);
-  if (t.closest('[data-pb-back]')) return showView('investigate');
+  if (t.closest('[data-pb-back]')) return showView('people');
   const v = t.closest('[data-pb-view]'); if (v) return pbSetView(v.dataset.pbView);
   if (t.closest('[data-pb-close]')) return pbClose();
   const g = t.closest('[data-pb-go]'); if (g) return pbOpen(g.dataset.pbGo, true);
@@ -9152,10 +9158,10 @@ pages.person.addEventListener('dragleave', e => { const f = e.target.closest('#p
 pages.person.addEventListener('drop', e => { const f = e.target.closest('#pb-photo'); if (!f || !e.dataTransfer.files.length) return; e.preventDefault(); f.classList.remove('drag'); pbTakePhoto(e.dataTransfer.files[0]); });
 // Escape closes the side panel first; the next Escape leaves the board as on any page
 addEventListener('keydown', e => { if (e.key === 'Escape' && S.view === 'person' && !$('dialog[open]')) { const d = $('#pb-drawer'); if (d && !d.hidden) { e.stopImmediatePropagation(); pbClose(); } } }, true);
-// on the Investigate page: open a board, or add one from a file
-pages.investigate.addEventListener('click', e => { const o = e.target.closest('[data-pb-open]'); if (o) openPerson(o.dataset.pbOpen); });
-pages.investigate.addEventListener('keydown', e => { if (e.target.matches && e.target.matches('label[for="pb-import"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); $('#pb-import').click(); } });
-pages.investigate.addEventListener('change', async e => {
+// Detective → People: open a board, or add one from a file; a case file in Investigate can open one too
+[pages.people, pages.investigate].forEach(pg => pg.addEventListener('click', e => { const o = e.target.closest('[data-pb-open]'); if (o) openPerson(o.dataset.pbOpen); }));
+pages.people.addEventListener('keydown', e => { if (e.target.matches && e.target.matches('label[for="pb-import"]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); $('#pb-import').click(); } });
+pages.people.addEventListener('change', async e => {
   if (e.target.id !== 'pb-import') return;
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
@@ -10101,6 +10107,17 @@ function uniCompute() {
   // the most common place among some things, if any of them has one
   const vote = list => { const c = new Map(); list.forEach(o => { const id = o && UPL.get(o); if (id) c.set(id, (c.get(id) || 0) + 1); }); return c.size ? [...c].sort((a, b) => b[1] - a[1])[0][0] : null; };
   follow();
+  // a note with no place of its own goes to the bubble named like one of its tags (#databases → Databases), when only one
+  // bubble has that name; the deepest bubble wins if several tags match. A place of its own, or its folder's, still wins
+  const tagKey = s => uniNorm(s).replace(/[\s_-]+/g, '').replace(/(?<=[a-z]{3})s$/, ''), byName = new Map();
+  for (const e of uniIndexed().values()) { if (e.mix) continue; for (const nm of [e.name, e.ar]) { const k = tagKey(nm); if (k.length > 2) byName.set(k, byName.has(k) && byName.get(k) !== e ? null : e); } }
+  let tagged = false;
+  nodes.forEach(n => {
+    if (UPL.has(n) || n.private || n.seed || !(n.tags || []).length) return;
+    const hits = n.tags.map(t => [t, byName.get(tagKey(t))]).filter(x => x[1]).sort((a, b) => b[1].depth - a[1].depth);
+    if (hits.length) { UPL.set(n, hits[0][1].id); UFROM.set(n, 'its tag #' + hits[0][0]); tagged = true; }
+  });
+  if (tagged) follow();
   // a roadmap with no place of its own goes where most of its lesson notes are; its steps, and the books they use, follow it
   let more = false;
   nodes.forEach(n => {
@@ -10683,14 +10700,16 @@ function uniAddHere(id) {
     let list = uniCandidates().filter(n => st.all || !UPL.get(n) && !uniAt()[n.slug]);
     if (s) list = list.filter(n => uniNorm(n.title).includes(s) || (n.tags || []).some(t => uniNorm(t).includes(s)));
     const ranked = list.map(n => ({ n, sc: (uniSuggest(n, 5).find(o => uniWithin(o.id, id) || uniWithin(id, o.id)) || { s: 0 }).s })).sort((a, b) => b.sc - a.sc || a.n.title.localeCompare(b.n.title)).slice(0, 150);
+    st.shown = ranked.map(x => x.n.slug);
     d.innerHTML = `<h3 id="unidlg-h">Place things in ${esc(e.name)}</h3><p class="hint">${esc(e.path.join(' › '))}. The likeliest come first.</p>
-      <div class="unibar"><input type="search" class="uniq" placeholder="Filter by title or tag" value="${esc(st.q)}" aria-label="Filter"><label><input type="checkbox" data-uall${st.all ? ' checked' : ''}> include things already placed</label></div>
+      <div class="unibar"><input type="search" class="uniq" placeholder="Filter by title or tag" value="${esc(st.q)}" aria-label="Filter"><label><input type="checkbox" data-uall${st.all ? ' checked' : ''}> include things already placed</label>${ranked.length ? `<button type="button" class="btn" data-utall>Tick all ${ranked.length}</button>` : ''}</div>
       <div class="unilist unitick">${ranked.map(({ n, sc }) => `<label class="unitem"><input type="checkbox" data-ut="${esc(n.slug)}"${st.tick.has(n.slug) ? ' checked' : ''}><span class="g">${n.type === 'folder' ? '▤' : shapeSVG(n.type, 10)}</span><span class="who">${esc(n.title)}</span><span class="what">${esc(n.type === 'folder' ? 'Folder' : tlab(n.type))}${own(n) ? ' · now in ' + esc(uniName(own(n))) : ''}${sc >= 4 ? ' · <b>fits</b>' : ''}</span></label>`).join('') || '<p class="hint">Nothing to place. Tick “include things already placed” to move things here.</p>'}</div>
       <div class="mkacts"><button class="btn go" data-uok${st.tick.size ? '' : ' disabled'}>Place ${st.tick.size || ''} here</button><button class="btn" data-unix>Cancel</button></div>`;
     const qi = $('.uniq', d); qi.oninput = () => { st.q = qi.value; const p = qi.selectionStart; draw(); const q2 = $('.uniq', d); q2.focus(); q2.setSelectionRange(p, p); };
   };
   d.onclick = ev => {
     if (ev.target === d || ev.target.closest('[data-unix]')) return d.close();
+    if (ev.target.closest('[data-utall]')) { (st.shown || []).forEach(s => st.tick.add(s)); return draw(); }
     if (ev.target.closest('[data-uok]')) { d.close(); return uniSave([...st.tick].map(s => [s, id]), `${plural(st.tick.size, 'thing')} placed in ${e.name}.`); }
   };
   d.onchange = ev => {
@@ -10733,7 +10752,7 @@ function uniOrgBuild() {
   for (const n of uniCandidates()) {
     if (UOWN.get(n) || uniAt()[n.slug]) continue;
     const sg = uniSuggest(n, 3), inh = UPL.get(n);
-    out.push({ slug: n.slug, n, id: sg[0] ? sg[0].id : inh || '', sure: sg[0] ? sg[0].sure : '', alt: sg.map(o => o.id), inh: inh || '', tick: !!sg[0] && sg[0].sure === 'strong' && !inh });
+    out.push({ slug: n.slug, n, id: inh || (sg[0] ? sg[0].id : ''), sure: inh ? 'strong' : sg[0] ? sg[0].sure : '', alt: inh ? [inh, ...sg.map(o => o.id)] : sg.map(o => o.id), inh: inh || '', tick: !!sg[0] && sg[0].sure === 'strong' && !inh });
   }
   const rank = { strong: 0, maybe: 1, '': 2 };
   return out.sort((a, b) => rank[a.sure] - rank[b.sure] || typeIdx(a.n) - typeIdx(b.n) || a.n.title.localeCompare(b.n.title));
@@ -10743,7 +10762,7 @@ function renderUniverse() {
   uniCompute();
   const cand = uniCandidates(), placed = cand.filter(n => UOWN.get(n) || uniAt()[n.slug]).length, inh = cand.filter(n => !UOWN.get(n) && !uniAt()[n.slug] && UPL.get(n)).length;
   const tabs = [['organize', 'Organize everything'], ['tree', 'Layers and topics'], ['mixed', 'Mixed topics']];
-  el.innerHTML = `${pageHead('Universe', `${placed} PLACED · ${inh} FOLLOW THEIR FOLDER OR ROADMAP · ${cand.length - placed - inh} NOT PLACED YET · ${uniIndexed().size} PLACES`)}
+  el.innerHTML = `${pageHead('Universe', `${placed} PLACED · ${inh} FOLLOW THEIR FOLDER, ROADMAP OR TAG · ${cand.length - placed - inh} NOT PLACED YET · ${uniIndexed().size} PLACES`)}
     <div class="unitabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-utab="${k}" aria-pressed="${S.uniTab === k}">${l}</button>`).join('')}<button class="btn" data-uniview>See it on the map</button></div>
     <div class="unibody">${S.uniTab === 'tree' ? uniTreeHTML() : S.uniTab === 'mixed' ? uniMixHTML() : uniOrgHTML()}</div>`;
 }
